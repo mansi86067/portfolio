@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PIVOT — Adaptive workout decision interface (prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--burgundy:#561C24;--wine:#6D2932;--taupe:#C7B7A3;--cream:#E8D8C4;
+  --f-head:'Barlow Condensed','Arial Narrow',sans-serif;--f-body:'DM Sans',system-ui,sans-serif;--f-num:'Space Grotesk',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000}
+body{font-family:var(--f-body);color:var(--cream);display:flex;justify-content:center;align-items:center;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.light button:focus-visible{outline-color:var(--burgundy)}
+[tabindex="-1"]:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* phone mockup */
+.app{--sb:0px;--hb:0px;position:relative;width:100%;max-width:430px;height:100%;background:var(--burgundy);overflow:hidden}
+.sbar,.island,.home{display:none}
+@media(min-width:520px){
+  body{padding:20px}
+  .app{--sb:48px;--hb:16px;height:min(880px,calc(100vh - 40px));border-radius:48px;box-shadow:0 0 0 10px #161616,0 0 0 12px #3b3b3b,0 30px 90px rgba(0,0,0,.9)}
+  .sbar{display:flex;position:absolute;top:0;left:0;right:0;height:48px;z-index:40;justify-content:space-between;align-items:center;padding:8px 32px 0 36px;font:600 .85rem var(--f-num);pointer-events:none}
+  .sbar span:last-child{display:flex;gap:6px;align-items:center}
+  .island{display:block;position:absolute;top:12px;left:50%;width:98px;height:29px;background:#000;border-radius:20px;transform:translateX(-50%);z-index:41}
+  .home{display:block;position:absolute;bottom:8px;left:50%;width:132px;height:5px;border-radius:3px;background:var(--cream);opacity:.75;transform:translateX(-50%);z-index:41;pointer-events:none}
+}
+.app.lm .sbar{color:var(--burgundy)}.app.lm .home{background:var(--burgundy)}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(var(--sb) + max(14px,env(safe-area-inset-top))) 22px calc(max(20px,env(safe-area-inset-bottom)) + var(--hb));
+  opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .35s,transform .35s,visibility 0s .35s;overflow-y:auto}
+.screen.active{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .35s}
+.screen.past{transform:translateX(-24px)}
+.light{background:var(--cream);color:var(--burgundy)}
+h1,h2{font-family:var(--f-head);font-weight:700;line-height:.92}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.muted{color:var(--taupe)}.light .muted{color:var(--wine)}
+.small{font-size:.9rem}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:48px;gap:10px}
+.iconbtn{min-width:48px;min-height:48px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--taupe);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.light .iconbtn{border-color:var(--burgundy);box-shadow:0 3px 0 rgba(86,28,36,.3)}
+.chip{min-height:44px;padding:0 16px;border:1.5px dashed var(--taupe);border-radius:99px;font-size:.82rem;color:var(--taupe)}
+.chip.solid{border-style:solid;color:var(--cream);font-weight:700}
+/* buttons: raised edge, filled/outlined shape, chevron on forward actions */
+.btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border-radius:16px;font-weight:700;font-size:1.02rem;box-shadow:0 4px 0 rgba(0,0,0,.4);transition:transform .1s,box-shadow .1s,background .2s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.btn.primary::after,.btn.second::after{content:'';width:9px;height:9px;border:solid currentColor;border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+.btn.primary{background:var(--cream);color:var(--burgundy)}
+.btn.second{background:var(--wine);color:var(--cream);border:2px solid var(--taupe)}
+.btn.ghost{border:2px solid var(--taupe);background:rgba(232,216,196,.08);min-height:56px}
+.light .btn.primary{background:var(--burgundy);color:var(--cream)}
+.light .btn.second{background:var(--taupe);color:var(--burgundy);border-color:var(--burgundy)}
+.light .btn.ghost{border-color:var(--burgundy);background:transparent;box-shadow:0 4px 0 rgba(86,28,36,.3)}
+.btn.big{min-height:104px;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;font-size:1.3rem;padding:0 52px 0 20px;text-align:left}
+.btn.big::after{position:absolute;right:22px;top:50%;margin-top:-5px}
+.btn.big small{font-weight:400;font-size:.85rem;line-height:1.3}
+.btn.sev{min-height:56px;justify-content:flex-start;font-weight:500;font-size:.88rem;text-align:left;padding:0 16px;gap:12px}
+.stack{display:flex;flex-direction:column;gap:14px;margin-top:auto;padding-top:16px}
+.row{display:flex;gap:12px}.row>*{flex:1}
+/* workout */
+.ex{font-size:clamp(3.2rem,16vw,4.8rem);margin-top:12px;text-transform:uppercase}
+.target{font-size:1.02rem;margin-top:10px}
+.timer{font-family:var(--f-num);font-weight:600;font-size:clamp(3.6rem,17vw,5.2rem);letter-spacing:-.03em;line-height:1;margin-top:auto}
+.metrics{display:flex;gap:24px;margin:16px 0 18px;padding-top:14px;border-top:1px solid var(--wine)}
+.metric b{display:block;font-family:var(--f-num);font-size:1.8rem;font-weight:600;line-height:1.1}
+.metric span{font-size:.8rem;color:var(--taupe)}
+.metric.hot b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.prog{display:flex;gap:6px}.prog i{flex:1;height:8px;border-radius:4px;background:var(--wine)}
+.prog i.done{background:var(--cream)}.prog i.now{background:var(--taupe)}
+.banner{margin-top:12px;padding:10px 14px;border-left:4px solid var(--cream);background:var(--wine);font-size:.9rem;display:none}.banner.on{display:block}
+.pulse{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--cream);margin-right:8px;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.25}}
+/* safety: inverted cream surface + icon + heavy border, never colour alone */
+.alertmark{display:flex;align-items:center;gap:12px;margin-top:8px}
+.alert-h{font-size:clamp(2.6rem,12vw,3.8rem);margin-top:20px}
+.reason{margin-top:20px;border:3px solid var(--burgundy);border-radius:6px;padding:16px;animation:swap .5s .15s both}
+.reason h2{font-size:1.2rem}.reason p{margin-top:6px;line-height:1.45;font-size:.95rem}
+.note{font-size:.8rem;margin-top:14px;line-height:1.4}
+.dh{font-size:clamp(2.6rem,12vw,3.6rem);margin-top:14px}
+/* pivot */
+.seg{display:flex;border:2px solid var(--taupe);border-radius:99px;padding:3px;margin-top:16px}
+.seg button{flex:1;min-height:44px;border-radius:99px;font-size:.88rem;font-weight:500}
+.seg [aria-checked=true]{background:var(--cream);color:var(--burgundy);font-weight:700}
+.diff{margin-top:12px;border-top:2px solid var(--cream)}
+.diff div{display:grid;grid-template-columns:72px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--wine);align-items:baseline;animation:swap .45s both}
+.diff dt{font-size:.8rem;color:var(--taupe)}
+.diff s{color:var(--taupe);font-family:var(--f-num);font-size:.9rem;margin-right:8px;display:inline-block}
+.diff b{font-family:var(--f-num);font-size:1.15rem;font-weight:600}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--cream);color:var(--burgundy);vertical-align:middle;margin-left:6px}
+.swap{animation:swap .6s both}
+@keyframes swap{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* morph interstitial */
+.mo-a{font-size:2.4rem;color:var(--taupe);text-decoration:line-through;text-decoration-thickness:3px;animation:swap .4s both}
+.mo-b{font-size:3.4rem;margin-top:10px;animation:swap .5s .7s both}
+.bar{height:4px;background:var(--wine);margin-top:28px;border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--cream);width:0;animation:fill 1.5s linear forwards}
+@keyframes fill{to{width:100%}}
+/* summary */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.pair div{padding:14px;border:1.5px solid var(--taupe);border-radius:6px}
+.pair div:last-child{background:var(--wine);border-color:var(--wine)}
+.pair h2{font-size:1.6rem;margin:4px 0}
+.fbq{font-size:.88rem;font-weight:700;margin-top:22px}
+.fb{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.fb button{min-height:44px;padding:0 16px;border:1.5px solid var(--taupe);border-radius:99px;font-size:.85rem;font-weight:500}
+.fb button[aria-pressed=true]{background:var(--cream);color:var(--burgundy);border-color:var(--cream);font-weight:700}
+/* pause overlay */
+#pause{position:absolute;inset:0;z-index:20;background:rgba(61,18,24,.97);display:none;flex-direction:column;padding:calc(var(--sb) + 24px) 22px calc(22px + var(--hb));opacity:0;transition:opacity .25s}
+#pause.on{display:flex}#pause.show{opacity:1}
+#toast{position:absolute;left:50%;bottom:calc(120px + var(--hb));transform:translate(-50%,20px);background:var(--cream);color:var(--burgundy);padding:10px 16px;border-radius:99px;font-weight:700;font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:30;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-height:760px){.ex{font-size:2.8rem}.timer{font-size:3.2rem}.btn.big{min-height:88px}.metrics{margin:10px 0 12px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}.bar i{width:100%}}
+</style>
+</head>
+<body>
+  
+<div class="app" id="app">
+<div class="sbar" aria-hidden="true"><span>9:41</span><span><svg width="18" height="11" viewBox="0 0 18 11" fill="currentColor"><rect y="7" width="3" height="4" rx=".6"/><rect x="5" y="5" width="3" height="6" rx=".6"/><rect x="10" y="2.5" width="3" height="8.5" rx=".6"/><rect x="15" width="3" height="11" rx=".6"/></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="22" height="11" rx="3.2"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.6" fill="currentColor" stroke="none"/><path d="M24.5 4v4" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
+<div class="island" aria-hidden="true"></div><div class="home" aria-hidden="true"></div>
+<div class="sr" id="live" aria-live="polite"></div>
+
+<section class="screen active" id="s-workout" aria-label="Active workout">
+  <div class="top"><span class="small muted"><span class="pulse"></span><span id="w-state">Session in progress</span></span>
+    <button class="chip" id="sim">Simulate signal</button></div>
+  <h1 class="ex">Back squat</h1>
+  <p class="target num muted" id="w-target"></p>
+  <div class="banner" id="w-banner" role="status">Cautious mode: keep the effort easy. Tap “Something feels off” any time.</div>
+  <div class="timer" id="w-time" aria-label="Session time"></div>
+  <div class="metrics">
+    <div class="metric" id="w-hr-box"><b id="w-hr"></b><span>Heart rate, bpm</span></div>
+    <div class="metric"><b id="w-set-time"></b><span>This set</span></div>
+  </div>
+  <div class="prog" id="w-prog" role="img" aria-label="Workout progress"></div>
+  <div class="stack">
+    <button class="btn primary" id="w-done">Complete set</button>
+    <div class="row"><button class="btn ghost" id="w-pause">Pause</button><button class="btn ghost" id="w-report">Something feels off</button></div>
+  </div>
+</section>
+
+<section class="screen light" id="s-alert" role="alertdialog" aria-labelledby="a-h" aria-describedby="a-reason">
+  <div class="top"><button class="iconbtn" data-back="workout" aria-label="Dismiss and resume workout"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3 5 10l7 7"/></svg></button>
+    <span class="small muted">Workout paused for a check-in</span></div>
+  <div class="alertmark"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4 41 38H3Z" fill="none" stroke="#561C24" stroke-width="3.5" stroke-linejoin="round"/><path d="M22 16v10M22 31v2" stroke="#561C24" stroke-width="3.5" stroke-linecap="round"/></svg><span style="font-family:var(--f-head);font-weight:700;font-size:1.5rem">Check-in</span></div>
+  <h1 class="alert-h" id="a-h">Pause and check how you feel.</h1>
+  <div class="reason"><h2>Why you’re seeing this</h2><p id="a-reason"></p></div>
+  <p class="note muted">PIVOT can’t tell what is causing this and does not diagnose anything. You know your body best. Sample data is illustrative.</p>
+  <div class="stack"><button class="btn primary" id="a-next">See options</button><button class="btn ghost" id="a-ok">I’m fine, resume</button></div>
+</section>
+
+<section class="screen" id="s-decide" aria-label="Decide what to do">
+  <div class="top"><button class="iconbtn" data-back="alert" aria-label="Back"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3 5 10l7 7"/></svg></button>
+    <button class="chip solid" id="d-pause">Pause</button></div>
+  <h1 class="dh">What would you like to do?</h1>
+  <p class="muted" style="margin-top:12px;line-height:1.45">One choice, about ten seconds. You can change your mind.</p>
+  <div class="stack">
+    <button class="btn primary big" id="d-adjust">Adjust workout<small>Swap to an easier version of this exercise</small></button>
+    <button class="btn second big" id="d-cont" style="min-height:88px">Continue cautiously<small>Same exercise, easy effort. Stop if it returns.</small></button>
+    <button class="btn ghost sev" id="d-sev"><svg width="22" height="22" viewBox="0 0 44 44" aria-hidden="true" style="flex:none"><rect x="5" y="5" width="34" height="34" rx="4" fill="currentColor"/><path d="M14 14l16 16M30 14 14 30" stroke="#561C24" stroke-width="4" stroke-linecap="round"/></svg>Pain, dizziness, chest tightness or trouble breathing? Stop here.</button>
+  </div>
+</section>
+
+<section class="screen light" id="s-stop" role="alertdialog" aria-labelledby="st-h">
+  <div class="top"><button class="iconbtn" data-back="decide" aria-label="Back to options"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3 5 10l7 7"/></svg></button><span class="small muted">Safety</span></div>
+  <div class="alertmark"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="5" width="34" height="34" rx="4" fill="#561C24"/><path d="M14 14l16 16M30 14 14 30" stroke="#E8D8C4" stroke-width="4" stroke-linecap="round"/></svg><span style="font-family:var(--f-head);font-weight:700;font-size:1.5rem">Stop</span></div>
+  <h1 class="alert-h" id="st-h">Stop exercising and rest.</h1>
+  <div class="reason"><h2>What to do now</h2><p>Sit or lie down and put the weight down. Tell someone nearby how you feel.</p><p>If symptoms are severe, sudden or don’t ease within a few minutes, get medical help straight away. Call your local emergency number (112 in the EU, 911 in the US).</p></div>
+  <p class="note muted">PIVOT is a concept prototype, not a medical tool. It cannot assess symptoms.</p>
+  <div class="stack"><button class="btn primary" id="st-end">End workout</button><button class="btn ghost" data-back="decide">Back to options</button></div>
+</section>
+
+<section class="screen" id="s-pivot" aria-label="Suggested adjustment">
+  <div class="top"><button class="iconbtn" data-back="decide" aria-label="Back to options"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3 5 10l7 7"/></svg></button><span class="small muted">Suggested adjustment</span></div>
+  <h1 class="dh" id="p-name" style="font-size:clamp(2.8rem,14vw,4.2rem)"></h1>
+  <p class="muted" id="p-why" style="margin-top:10px;line-height:1.45;max-width:34ch;font-size:.95rem"></p>
+  <div class="seg" role="radiogroup" aria-label="Type of adjustment">
+    <button role="radio" data-v="swap">Swap exercise</button><button role="radio" data-v="light">Lighter load</button></div>
+  <dl class="diff" id="p-diff"></dl>
+  <div class="stack"><button class="btn primary" id="p-confirm"></button><button class="btn ghost" data-back="decide">Keep original</button></div>
+</section>
+
+<section class="screen" id="s-morph" aria-label="Adjusting workout">
+  <div style="margin:auto 0"><p class="small muted">Adjusting your workout</p>
+    <h2 class="mo-a" id="mo-a" style="margin-top:14px"></h2><h2 class="mo-b" id="mo-b"></h2><div class="bar"><i></i></div></div>
+</section>
+
+<section class="screen" id="s-adj" aria-label="Adjusted workout">
+  <div class="top"><span class="small muted"><span class="pulse"></span>Adjusted session</span><span class="tag" style="margin:0">Changed</span></div>
+  <h1 class="ex swap" id="x-ex"></h1>
+  <p class="target num muted" id="x-target"></p>
+  <p class="small" style="margin-top:12px"><span class="tag" style="margin:0 6px 0 0" id="x-tag">New</span>was Back squat, 80 kg</p>
+  <div class="timer" id="x-time"></div>
+  <div class="metrics">
+    <div class="metric"><b id="x-hr"></b><span>Heart rate, bpm</span></div>
+    <div class="metric"><b>≤ 150</b><span>Target, bpm</span></div>
+    <div class="metric"><b id="x-rest"></b><span>Rest</span></div>
+  </div>
+  <div class="prog" id="x-prog" role="img" aria-label="Adjusted workout progress"></div>
+  <div class="stack"><button class="btn primary" id="x-done">Complete set</button>
+    <div class="row"><button class="btn ghost" id="x-pause">Pause</button><button class="btn ghost" id="x-end">End workout</button></div></div>
+</section>
+
+<section class="screen" id="s-sum" aria-label="Workout summary">
+  <div class="top"><span class="small muted">Session summary</span></div>
+  <h1 class="ex" style="font-size:clamp(2.8rem,13vw,4.2rem)" id="m-title"></h1>
+  <p class="muted num" id="m-meta" style="margin-top:10px"></p>
+  <div class="pair">
+    <div><span class="small muted">Planned</span><h2>Back squat</h2><span class="num small">4 × 8 · 80 kg</span></div>
+    <div><span class="small muted" id="m-lbl"></span><h2 id="m-done"></h2><span class="num small" id="m-done-t"></span></div>
+  </div>
+  <p id="m-adj" style="margin-top:14px;line-height:1.45;font-size:.95rem"></p>
+  <p class="fbq" id="fbq">Was the check-in useful?</p>
+  <div class="fb" id="fb" role="group" aria-labelledby="fbq">
+    <button data-v="helpful" aria-pressed="false">Helpful</button><button data-v="confusing" aria-pressed="false">Confusing</button><button data-v="unnecessary" aria-pressed="false">Unnecessary</button></div>
+  <p class="small muted" id="fb-thanks" style="margin-top:8px;min-height:1.4em" role="status"></p>
+  <div class="stack"><button class="btn primary" id="m-restart">Restart</button></div>
+</section>
+
+<div id="pause" role="dialog" aria-modal="true" aria-labelledby="pz-h">
+  <div class="small muted">Timer stopped</div>
+  <h1 class="ex" id="pz-h" style="font-size:4.2rem">Paused</h1>
+  <p class="muted num" id="pz-t" style="margin-top:8px"></p>
+  <p id="pz-confirm" class="muted" style="display:none;margin-top:18px;line-height:1.45">End this workout now? Your progress so far will be saved to the summary.</p>
+  <div class="stack">
+    <button class="btn primary" id="pz-resume">Resume</button>
+    <button class="btn ghost" id="pz-end">End workout</button>
+    <button class="btn second" id="pz-yes" style="display:none">Yes, end workout</button>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const V={
+ swap:{name:'Goblet squat',load:'24 kg',sets:3,reps:10,rest:'90 s',tag:'New',cta:'Switch to goblet squat',
+  why:'A lighter, more upright squat. It keeps your legs working and lowers the load while your effort is high.',
+  sum:'back squat at 80 kg became goblet squat at 24 kg, with longer rest and an easier heart-rate target.',
+  rows:[['Exercise','Back squat','Goblet squat'],['Load','80 kg','24 kg'],['Sets','4 × 8','3 × 10'],['Rest','60 s','90 s'],['Effort','Heavy','Easy, ≤ 150 bpm']]},
+ light:{name:'Back squat',load:'50 kg',sets:3,reps:6,rest:'90 s',tag:'Lighter',cta:'Lower the load',
+  why:'The same squat you know, with less weight and fewer reps so effort stays easier.',
+  sum:'back squat stayed the same, but the load dropped from 80 kg to 50 kg, with longer rest and an easier heart-rate target.',
+  rows:[['Exercise','Back squat','Back squat'],['Load','80 kg','50 kg'],['Sets','4 × 8','3 × 6'],['Rest','60 s','90 s'],['Effort','Heavy','Easy, ≤ 150 bpm']]}};
+const S={screen:'workout',t:1458,setT:42,hr:142,set:3,sets:4,adjSet:1,mode:'orig',v:'swap',cautious:false,paused:false,trigger:'signal',simming:false,pauseFrom:'workout'};
+const A=()=>V[S.v];
+const fmt=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+const prog=(el,n,d)=>el.innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<d?'done':i===d?'now':''}"></i>`).join('');
+function go(name,back){
+  const cur=$('.screen.active'),next=$('#s-'+name);
+  if(cur){cur.classList.remove('active');if(!back)cur.classList.add('past');}
+  next.classList.remove('past');
+  if(back){next.style.transform='translateX(-24px)';requestAnimationFrame(()=>next.style.transform='');}
+  next.classList.add('active');next.scrollTop=0;S.screen=name;
+  $('#app').classList.toggle('lm',next.classList.contains('light'));
+  render();
+  const h=next.querySelector('h1,h2');
+  if(h){h.tabIndex=-1;h.focus({preventScroll:true});$('#live').textContent=h.textContent;}
+}
+function render(){
+  const a=A();
+  $('#w-time').textContent=$('#x-time').textContent=fmt(S.t);
+  $('#w-hr').textContent=Math.round(S.hr);$('#x-hr').textContent=Math.round(Math.min(S.hr,152));
+  $('#w-set-time').textContent=Math.floor(S.setT/60)+':'+String(S.setT%60).padStart(2,'0');
+  $('#w-hr-box').classList.toggle('hot',S.hr>=165);
+  $('#w-target').textContent=`Set ${S.set} of ${S.sets} · 8 reps · 80 kg`;
+  $('#w-banner').classList.toggle('on',S.cautious);
+  $('#w-done').textContent=S.set===S.sets?'Finish workout':'Complete set';
+  $('#w-state').textContent=S.paused?'Paused':'Session in progress';
+  prog($('#w-prog'),S.sets,S.set-1);
+  $('#x-ex').textContent=a.name;$('#x-tag').textContent=a.tag;$('#x-rest').textContent=a.rest;
+  $('#x-target').textContent=`Set ${S.adjSet} of ${a.sets} · ${a.reps} reps · ${a.load}`;
+  $('#x-done').textContent=S.adjSet===a.sets?'Finish workout':'Complete set';
+  prog($('#x-prog'),a.sets,S.adjSet-1);
+}
+function renderPivot(){
+  const a=A();
+  $('#p-name').textContent=a.name==='Back squat'?'Same squat, lighter':a.name;$('#p-why').textContent=a.why;$('#p-confirm').textContent=a.cta;
+  $$('.seg button').forEach(b=>b.setAttribute('aria-checked',b.dataset.v===S.v));
+  $('#p-diff').innerHTML=a.rows.map((r,i)=>{const same=r[1]===r[2];
+    return `<div style="animation-delay:${i*70}ms"><dt>${r[0]}</dt><dd>${same?'':`<s>${r[1]}</s>`}<b>${r[2]}</b><span class="tag">${same?'Same':'Changed'}</span></dd></div>`}).join('');
+}
+setInterval(()=>{
+  if(S.paused)return;
+  if(S.screen==='workout'){
+    S.t++;S.setT++;
+    if(S.simming){S.hr+=Math.min(4,172-S.hr);if(S.hr>=171){S.simming=false;S.trigger='signal';openAlert();}}
+    else if(S.hr>148&&!S.cautious)S.hr-=.5;else S.hr+=(Math.random()-.5)*1.6;
+    render();
+  }else if(S.screen==='adj'){S.t++;S.setT++;S.hr+=(150-S.hr)*.25+(Math.random()-.5);render();}
+},1000);
+function openAlert(){
+  $('#a-reason').innerHTML=S.trigger==='signal'
+    ?`Your heart rate reached <b class="num">171 bpm</b>, higher than the <b class="num">~150 bpm</b> expected for this set. Sample data, illustrative only.`
+    :`You tapped “Something feels off”. PIVOT paused the set so you can decide what to do next.`;
+  S.paused=true;if(navigator.vibrate)navigator.vibrate([120,60,120]);go('alert');
+}
+$('#sim').onclick=()=>{if(!S.simming){S.simming=true;toast('Simulating a heart-rate rise');}};
+$('#w-report').onclick=()=>{S.trigger='user';S.simming=false;openAlert();};
+$('#w-done').onclick=()=>{S.setT=0;if(S.set===S.sets)finish(false);else{S.set++;S.hr=Math.max(138,S.hr-6);toast('Set complete');render();}};
+$('#a-ok').onclick=()=>{S.paused=false;S.hr=150;go('workout',true);};
+$('#a-next').onclick=()=>go('decide');
+$$('[data-back]').forEach(b=>b.onclick=()=>{const t=b.dataset.back;if(t==='workout')S.paused=false;go(t,true);});
+$('#d-pause').onclick=()=>openPause('decide');
+$('#d-cont').onclick=()=>{S.cautious=true;S.paused=false;S.simming=false;S.hr=150;go('workout');toast('Continuing cautiously');};
+$('#d-adjust').onclick=()=>{renderPivot();go('pivot');};
+$('#d-sev').onclick=()=>go('stop');
+$('#st-end').onclick=()=>finish(true);
+$$('.seg button').forEach(b=>b.onclick=()=>{S.v=b.dataset.v;renderPivot();});
+$('#p-confirm').onclick=()=>{
+  $('#mo-a').textContent='Back squat · 80 kg';$('#mo-b').textContent=`${A().name} · ${A().load}`;
+  S.mode='adj';S.cautious=false;S.adjSet=1;S.setT=0;go('morph');
+  setTimeout(()=>{if(S.screen==='morph'){S.paused=false;go('adj');toast('Workout adjusted');}},1600);
+};
+$('#x-done').onclick=()=>{if(S.adjSet===A().sets)finish(false);else{S.adjSet++;toast('Set complete');render();}};
+function openPause(from){
+  S.pauseFrom=from;S.paused=true;
+  $('#pz-t').textContent='Session time '+fmt(S.t);
+  $('#pz-confirm').style.display=$('#pz-yes').style.display='none';
+  $('#pz-end').style.display='';$('#pz-resume').textContent='Resume';
+  $$('.screen').forEach(s=>s.inert=true);
+  const p=$('#pause');p.classList.add('on');requestAnimationFrame(()=>p.classList.add('show'));
+  $('#pz-resume').focus();render();
+}
+function closePause(){const p=$('#pause');p.classList.remove('show');$$('.screen').forEach(s=>s.inert=false);setTimeout(()=>p.classList.remove('on'),250);}
+$('#w-pause').onclick=()=>openPause('workout');
+$('#x-pause').onclick=()=>openPause('adj');
+$('#pz-resume').onclick=()=>{closePause();if(S.pauseFrom!=='decide')S.paused=false;render();};
+$('#pz-end').onclick=()=>{$('#pz-confirm').style.display='block';$('#pz-yes').style.display='flex';$('#pz-end').style.display='none';$('#pz-resume').textContent='Keep going';$('#pz-yes').focus();};
+$('#pz-yes').onclick=()=>{closePause();finish(true);};
+$('#x-end').onclick=()=>{openPause('adj');$('#pz-end').click();};
+function finish(early){
+  const a=A(),adj=S.mode==='adj';S.paused=true;
+  $('#m-title').textContent=early?'Workout ended early':'Workout complete';
+  $('#m-meta').textContent=`${fmt(S.t)} total · illustrative data`;
+  $('#m-lbl').textContent=adj?'Adjusted to':'Done';
+  $('#m-done').textContent=adj?a.name:'Back squat';
+  $('#m-done-t').textContent=adj?`${early?S.adjSet-1:a.sets} × ${a.reps} · ${a.load}`:`${early?S.set-1:S.sets} × 8 · 80 kg`;
+  $('#m-adj').textContent=adj?'You adjusted the workout: '+a.sum
+    :S.cautious?'You continued cautiously and kept the original exercise at easy effort.'
+    :early?'You ended the workout. Resting is always a valid choice.':'No adjustment was made.';
+  $$('#fb button').forEach(b=>b.setAttribute('aria-pressed','false'));$('#fb-thanks').textContent='';
+  closePause();go('sum');
+}
+$$('#fb button').forEach(b=>b.onclick=()=>{$$('#fb button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#fb-thanks').textContent=`Saved: ${b.textContent}. Thanks.`;});
+$('#m-restart').onclick=()=>{Object.assign(S,{t:1458,setT:42,hr:142,set:3,adjSet:1,mode:'orig',v:'swap',cautious:false,paused:false,simming:false});go('workout',true);};
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;
+  if($('#pause').classList.contains('on'))return $('#pz-resume').click();
+  const b=$('.screen.active [data-back]');if(b)b.click();});
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800);}
+render();
+
+/* --- case-study hook: lets the case-study site jump to a screen via postMessage or #hash (does not change normal behaviour) --- */
+function __demo(k){closePause();S.simming=false;S.paused=false;S.cautious=false;S.mode='orig';S.hr=142;S.set=3;S.adjSet=1;
+ if(k==='workout')go('workout',true);
+ else if(k==='spike'){S.hr=171;go('workout',true);}
+ else if(k==='caution'){S.cautious=true;S.hr=150;go('workout');}
+ else if(k==='alert'){S.hr=171;S.trigger='signal';openAlert();}
+ else if(k==='decide'){S.paused=true;go('decide');}
+ else if(k==='stop'){S.paused=true;go('stop');}
+ else if(k==='pivot'){S.paused=true;renderPivot();go('pivot');}
+ else if(k==='adj'){S.mode='adj';S.hr=150;go('adj');}
+ else if(k==='pause'){go('workout',true);openPause('workout');}
+ else if(k==='sum'){S.mode='adj';S.adjSet=A().sets;S.t=1620;finish(false);}
+}
+addEventListener('message',e=>{if(e.data&&e.data.pivotScreen)__demo(e.data.pivotScreen)});
+if(location.hash.length>1)setTimeout(()=>__demo(location.hash.slice(1)),60);
+</script>
+</body><a href="../index.html" style="position:fixed;top:15px;left:15px;z-index:99999;background:#561C24;color:#E8D8C4;padding:12px 18px;border-radius:8px;text-decoration:none;font-family:sans-serif;font-weight:bold;">
+← Back to Case Study
+</a>
+</html>

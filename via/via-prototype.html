@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIA — Urban Mobility for Women</title>
+<style>
+:root{--navy:#0D1B2E;--navy2:#1A2E4A;--teal:#5A9EA0;--teal2:#2A7072;--mint:#B8D8D2;--gold:#F4B942;--paper:#F8F9FA;--ink:#1A2E4A;--muted:#8493A5;--line:rgba(90,158,160,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#07111e;color:var(--paper);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+main{max-width:1200px;margin:auto;padding:48px 28px 72px}.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.hero{padding:20px 0 36px;border-bottom:1px solid var(--line);margin-bottom:34px}.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-.05em;margin:12px 0}.hero p{max-width:680px;color:#aebbc9;font-size:15px}.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chip{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:#d4e3e6}
+h2{font-size:25px;letter-spacing:-.03em;margin:0 0 8px}.section-intro{color:#9eafbf;max-width:720px;font-size:13px;margin:0 0 24px}.screens{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;align-items:start}
+.phone-card{min-width:0}.phone{max-width:236px;margin:auto;background:#030912;border:1px solid #26364a;border-radius:31px;padding:8px;box-shadow:0 18px 40px #0005}.phone-screen{height:420px;border-radius:24px;overflow:hidden;padding:14px 12px;display:flex;flex-direction:column;position:relative}.notch{width:72px;height:14px;border-radius:0 0 10px 10px;position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:2}.status{display:flex;justify-content:space-between;font-size:9px;margin:9px 0 12px;opacity:.65}.screen-heading{font-size:16px;font-weight:700;line-height:1.2;margin:4px 0 5px}.sub{font-size:9px;line-height:1.5;opacity:.65;margin-bottom:12px}.phone-label{text-align:center;font-size:11px;font-weight:650;padding:10px 6px;margin-top:10px;border-radius:8px;letter-spacing:.01em}
+.map{height:195px;border-radius:12px;position:relative;overflow:hidden;margin:5px 0 12px;background:#0D1B2E;border:1px solid var(--line)}
+.street{position:absolute;height:3px;background:rgba(90,158,160,.55);border-radius:3px}.street.gold{background:rgba(244,185,66,.6)}.vstreet{position:absolute;width:3px;background:rgba(90,158,160,.35);border-radius:3px}.route{position:absolute;height:3px;background:linear-gradient(90deg,var(--teal),#5a9ea055);border-radius:3px;transform:rotate(-8deg);transform-origin:left}.pin{position:absolute;right:17px;top:67px;color:var(--gold);font-size:19px}.legend{position:absolute;bottom:8px;left:8px;right:8px;background:#0d1b2ee8;border-radius:6px;padding:6px;font-size:7px;color:#bdcbd7;display:flex;gap:9px}
+.btn{padding:10px 9px;border-radius:9px;background:var(--teal);color:white;text-align:center;font-size:10px;font-weight:700}.btn.secondary{background:rgba(90,158,160,.16);color:var(--teal);border:1px solid var(--line)}.route-option{border-radius:10px;padding:10px;margin-bottom:7px;display:flex;justify-content:space-between;gap:8px;border:1px solid var(--line);background:#5a9ea01b}.route-option .title{font-size:10px;color:var(--teal);font-weight:700}.route-option .desc{font-size:8px;color:#a9b7c6;margin-top:3px}.route-option .time{font-size:12px;color:var(--gold);font-weight:700;white-space:nowrap}.report{padding:9px;border-radius:0 8px 8px 0;background:#F0F7F7;border-left:3px solid var(--teal);color:var(--ink);font-size:9px;margin-bottom:7px}.report.warn{background:#FFF8EC;border-color:var(--gold)}.sharebox{padding:12px;background:#ffffff18;border-radius:12px;flex:1;font-size:10px}.check{margin:9px 0;color:#e8f2f2}.muted{color:#a4b4c4;font-size:9px}.warning{background:#F4B94218;border:1px solid #F4B94266;border-radius:9px;padding:9px;color:#f8d98b;font-size:9px;line-height:1.5}
+.note{font-size:10px;color:#7f91a4;margin-top:22px}
+.why-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:8.5px;font-weight:700;color:var(--mint);border-bottom:1px solid rgba(184,216,210,.4);padding:2px 0;line-height:1.3}.why-btn:hover{color:var(--gold);border-color:var(--gold)}.why-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px}.why-btn .chev{display:inline-block;font-size:8px;transition:transform .25s ease}.why-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.why-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease,margin .28s ease;margin:0}.why-wrap.open{grid-template-rows:1fr;margin:-1px 0 8px}.why-inner{overflow:hidden;min-height:0}.why-panel{padding:8px 9px;border-radius:9px;background:#5a9ea01f;border:1px solid var(--line)}.why-item+.why-item{margin-top:6px}.why-label{font-size:7px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}.why-text{font-size:8.5px;line-height:1.4;color:#c3d0db;margin-top:1px}.why-disc{font-size:7.5px;line-height:1.4;color:#8ea2b4;margin-top:7px;padding-top:6px;border-top:1px solid var(--line)}
+.phone-screen.why-open{height:auto;min-height:420px}.phone-screen.why-open>.btn{margin-top:10px}.route-note{max-height:90px;overflow:hidden;transition:max-height .28s ease,opacity .2s ease,margin .28s ease}.phone-screen.why-open .route-note{max-height:0;opacity:0;margin-top:0!important;margin-bottom:0!important}
+@media(prefers-reduced-motion:reduce){.why-wrap,.route-note,.why-btn .chev{transition:none}}
+.sos-ring{all:unset;box-sizing:border-box;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;width:82px;height:82px;border-radius:50%;border:1px solid var(--teal);background:#5a9ea018;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mint);font-size:9px;line-height:1.35;margin:0 auto;position:relative;transition:border-color .2s,background .2s,color .2s}
+.sos-ring:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.sos-ring.holding{border-color:var(--mint)}
+.sos-ring.pending{border-color:var(--gold);background:#F4B94218;color:var(--gold);font-size:26px;font-weight:700}
+.sos-ring.sent{border-color:var(--mint);background:#5a9ea030;color:var(--mint)}
+.sos-status{font-size:10px;color:#B8D8D2;min-height:42px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.sos-action{all:unset;box-sizing:border-box;cursor:pointer;font-size:9px;font-weight:700;color:var(--gold);border:1px solid #F4B94266;border-radius:99px;padding:3px 12px}.sos-action:hover{background:#F4B94218}.sos-action:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.sos-action[hidden]{display:none}
+.phone-screen.sos-screen{height:auto;min-height:420px}
+@media(max-width:760px){main{padding:28px 16px 50px}.phone-screen{height:410px}.screens{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}}
+@media print{body{background:#07111e;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{max-width:none}.phone-card{break-inside:avoid}.screens{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:760px){.phone-screen.sos-screen{height:auto;min-height:410px}}
+</style>
+</head>
+<body>
+ <a href="./index.html" style="position:fixed;top:15px;left:15px;z-index:99999;background:#030912;color:#E8D8C4;padding:12px 18px;border-radius:8px;text-decoration:none;font-family:sans-serif;font-weight:bold;">
+← Back to Case Study</a>
+<main>
+  <header class="hero">
+    <div class="eyebrow">Concept project · Interaction design</div>
+    <h1>VIA — Urban Mobility<br>for Women</h1>
+    <p>A safety-centred navigation concept that helps women make more informed route choices, share their journey with trusted contacts, and access discreet support without adding unnecessary friction. Instead of a single safety score, VIA shows the trade-offs between routes and leaves the choice to her.</p>
+    <div class="meta"><span class="chip">Safety navigation</span><span class="chip">Smart city UX</span><span class="chip">Emergency interaction</span><span class="chip">Concept exploration</span></div>
+  </header>
+
+  <section>
+    <h2>Product screens</h2>
+    <p class="section-intro">Five screens follow one journey: compare routes, read community context, share your trip and reach discreet support. Try “Why this route?” on screen 02 and the press-and-hold SOS demo on screen 05.</p>
+    <div class="screens">
+      <article class="phone-card"><div class="phone"><div class="phone-screen" style="background:#0D1B2E">
+        <div class="notch" style="background:#F8F9FA;opacity:.08"></div><div class="status"><span>21:34</span><span>●●●</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:14px">via</b><span style="font-size:8px;padding:4px 7px;border-radius:20px;background:#F4B94222;color:#F4B942">Night mode</span></div>
+        <div class="map">
+          <div class="street" style="top:28px;left:18px;width:80%"></div><div class="street gold" style="top:57px;left:18px;width:56%"></div><div class="street" style="top:87px;left:18px;width:73%"></div><div class="vstreet" style="top:24px;left:62px;height:90px"></div><div class="route" style="top:93px;left:63px;width:125px"></div><div style="position:absolute;top:87px;left:57px;width:12px;height:12px;border-radius:50%;background:#5A9EA0;box-shadow:0 0 12px #5a9ea0"></div><div class="pin">●</div>
+          <div class="legend"><span style="color:#5A9EA0">● Safe</span><span style="color:#F4B942">● Caution</span><span style="margin-left:auto">Community-sourced</span></div>
+        </div><div style="display:flex;gap:7px"><div class="btn secondary" style="flex:1">Safer route</div><div class="btn secondary">Share</div></div>
+        <div style="margin-top:auto;font-size:8px;color:#78909f">Safety signals are contextual, not guarantees.</div>
+      </div></div><div class="phone-label" style="background:#0A1520;color:#5A9EA0">01 · Trust layer map</div></article>
+
+      <article class="phone-card"><div class="phone"><div class="phone-screen" style="background:#0D1B2E">
+        <div class="notch" style="background:#F4B942;opacity:.14"></div><div class="status"><span>21:34</span><span>●●●</span></div>
+        <div class="screen-heading" style="color:#F4B942">Choose your route</div><div class="sub">Treptow → Neukölln</div>
+        <div class="route-option"><div><div class="title">Safer route</div><div class="desc">Well-lit streets · More foot traffic</div><button type="button" class="why-btn" id="why-btn" aria-expanded="false" aria-controls="why-panel">Why this route? <span class="chev" aria-hidden="true">▾</span></button></div><div style="text-align:right"><div class="time">19 min</div><div class="muted">+4 min</div></div></div><div class="why-wrap" id="why-wrap"><div class="why-inner"><div class="why-panel" id="why-panel" role="region" aria-label="Why this route?"><div class="why-item"><div class="why-label">Lighting</div><div class="why-text">Community observations indicate better lighting along parts of this route.</div></div><div class="why-item"><div class="why-label">Street activity</div><div class="why-text">Reports suggest more pedestrian activity around selected areas.</div></div><div class="why-item"><div class="why-label">Information recency</div><div class="why-text">Some community observations were recorded within the past 7 days.</div></div><div class="why-disc">Context is illustrative and does not guarantee safety.</div></div></div></div>
+        <div class="route-option" style="background:#ffffff09;border-color:#ffffff18"><div><div class="title" style="color:#d6e0e8">Fastest route</div><div class="desc">Underpass · Lower lighting</div></div><div class="time" style="color:#d6e0e8">15 min</div></div>
+        <p class="route-note" style="font-size:10px;color:#9eafbf;line-height:1.6">Compare travel time with available lighting and community context. You choose the trade-off that feels right for you.</p>
+        <div class="btn" style="margin-top:auto">Take the safer route</div>
+      </div></div><div class="phone-label" style="background:#0F1E30;color:#F4B942">02 · Route comparison</div></article>
+
+      <article class="phone-card"><div class="phone"><div class="phone-screen" style="background:#F8F9FA;color:#1A2E4A">
+        <div class="notch" style="background:#1A1A1A;opacity:.06"></div><div class="status" style="color:#5e6a78"><span>21:34</span><span>●●●</span></div>
+        <div class="screen-heading">Weserstr. — reports</div><div class="sub" style="color:#667788">Last 7 days · 4 community notes</div>
+        <div class="report">Good lighting near the café. Busy until midnight.<div style="font-size:8px;color:#748391;margin-top:4px">2 days ago · Evening</div></div>
+        <div class="report warn">Some streetlights at the north end were out.<div style="font-size:8px;color:#748391;margin-top:4px">4 days ago · Night</div></div>
+        <div class="report">Usually some foot traffic around 10pm.<div style="font-size:8px;color:#748391;margin-top:4px">5 days ago · Evening</div></div>
+        <div class="btn" style="background:#1A2E4A;margin-top:auto">Add a note · Anonymous option</div>
+      </div></div><div class="phone-label" style="background:#F8F9FA;color:#1A2E4A;border:1px solid #e8edf2">03 · Community reports</div></article>
+
+      <article class="phone-card"><div class="phone"><div class="phone-screen" style="background:#2A7072">
+        <div class="notch" style="background:#F8F9FA;opacity:.12"></div><div class="status"><span>21:34</span><span>●●●</span></div>
+        <div class="screen-heading">Journey sharing</div><div class="sub" style="color:#e0efee">Sofia receives your location + check-ins</div>
+        <div class="sharebox"><div style="display:flex;justify-content:space-between"><b>📍 Sharing live</b><span style="color:#B8D8D2">Active</span></div><div style="margin-top:13px;color:#d6e7e6">Milestone check-ins</div><div class="check">✓ Kottbusser Tor</div><div class="check" style="opacity:.7">○ Schönleinstr. (next)</div><div class="check" style="opacity:.55">○ Destination</div></div>
+        <div style="font-size:9px;color:#d4e3e6;text-align:center;margin-top:12px">You can stop sharing at any time.</div>
+      </div></div><div class="phone-label" style="background:#2A7072;color:#F8F9FA">04 · Journey sharing</div></article>
+
+      <article class="phone-card"><div class="phone"><div class="phone-screen sos-screen" style="background:#060E18">
+        <div class="notch" style="background:#5A9EA0;opacity:.12"></div><div class="status"><span>21:34</span><span>●●●</span></div>
+        <div style="text-align:center;margin:auto 0;display:flex;flex-direction:column;gap:12px">
+          <div class="eyebrow" style="font-size:9px;letter-spacing:.15em">Discreet SOS</div>
+          <button type="button" class="sos-ring" id="sos-ring" aria-label="Press and hold to start a silent support request (demo)"><span id="sos-ring-text">Press and hold<br>in-app control</span></button>
+          <div class="sos-status" id="sos-status" aria-live="polite"><span id="sos-msg">Silent support request</span><button type="button" class="sos-action" id="sos-action" hidden></button></div>
+          <div class="warning"><b>3-second cancellation window</b><br>One short vibration confirms the request is pending. Cancel on-screen or with a side-button action before the alert is sent.</div>
+          <div style="font-size:9px;color:#8299a9;line-height:1.6">Available only while live route tracking is active. Phone face-down is not an SOS trigger.</div>
+        </div>
+        <div style="font-size:8px;color:#5A9EA0;text-align:center">VIA · Safety-centred navigation</div>
+      </div></div><div class="phone-label" style="background:#060E18;color:#5A9EA0">05 · Discreet SOS</div></article>
+    </div>
+  </section>
+
+  <p class="note">VIA is a concept-stage exploration of safety-centred navigation. Route cues and interactions are illustrative and would require further research and validation.</p>
+</main>
+<script>
+(function(){
+  var btn=document.getElementById('why-btn'),wrap=document.getElementById('why-wrap');
+  if(!btn||!wrap)return;
+  var screen=btn.closest('.phone-screen');
+  btn.addEventListener('click',function(){
+    var open=btn.getAttribute('aria-expanded')!=='true';
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    wrap.classList.toggle('open',open);
+    if(screen)screen.classList.toggle('why-open',open);
+  });
+})();
+</script>
+<script>
+(function(){
+  var ring=document.getElementById('sos-ring'),txt=document.getElementById('sos-ring-text'),
+      msg=document.getElementById('sos-msg'),act=document.getElementById('sos-action');
+  if(!ring)return;
+  var HOLD=900,holdT=null,tick=null,state='idle',holdStart=0,raf=null;
+  function idle(){state='idle';clearTimeout(holdT);clearInterval(tick);cancelAnimationFrame(raf);
+    ring.className='sos-ring';ring.style.background='';txt.innerHTML='Press and hold<br>in-app control';
+    msg.textContent='Silent support request';act.hidden=true;}
+  function pending(){state='pending';var n=3;ring.className='sos-ring pending';ring.style.background='';txt.textContent=n;
+    msg.textContent='Request pending';act.textContent='Cancel';act.hidden=false;
+    tick=setInterval(function(){n--;if(n>0){txt.textContent=n;}else{clearInterval(tick);sent();}},1000);}
+  function sent(){state='sent';ring.className='sos-ring sent';txt.innerHTML='Demo<br>only';
+    msg.textContent='Demo only · nothing was sent';act.textContent='Reset';act.hidden=false;}
+  function progress(){if(state!=='holding')return;var p=Math.min((performance.now()-holdStart)/HOLD,1);
+    ring.style.background='conic-gradient(#5A9EA0 '+(p*360)+'deg,#5a9ea018 0)';
+    if(state==='holding'&&p<1)raf=requestAnimationFrame(progress);}
+  function start(e){if(state!=='idle')return;if(e&&e.preventDefault)e.preventDefault();state='holding';ring.classList.add('holding');
+    holdStart=performance.now();progress();holdT=setTimeout(pending,HOLD);}
+  function end(){if(state==='holding')idle();}
+  ring.addEventListener('pointerdown',start);
+  ['pointerup','pointerleave','pointercancel'].forEach(function(t){ring.addEventListener(t,end);});
+  ring.addEventListener('contextmenu',function(e){e.preventDefault();});
+  ring.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();start();}});
+  ring.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter')end();});
+  act.addEventListener('click',idle);
+})();
+</script>
+</body>
+</html>
