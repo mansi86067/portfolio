@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MANASI SANJAY JAWALE | UI/UX and Interaction Design Portfolio</title>
+  <meta name="description" content="Portfolio of a UI/UX and Interaction Design enthusiast: selected explorations in interaction design, navigation, public transport and adaptive digital experiences.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HERO / COVER -->
+<header class="hero" id="top">
+  
+
+  <div class="hero-grid">
+    <div class="hero-text">
+      <!-- HERO NAV (paste right above the hero-role line) -->
+<nav class="hero-menu" aria-label="Main navigation">
+  <ul>
+    <li><a href="#projects">PROJECTS</a></li>
+    <li><a href="#about">ABOUT</a></li>
+    <li><a href="#skills">SKILLS</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+  </ul>
+</nav>
+
+<style>
+  .hero-menu { margin: 0 0 1.1rem; }
+  .hero-menu ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hero-menu a {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 6px;
+    font-family: var(--serif, Georgia, "Times New Roman", serif);
+    font-size: 1.35rem;          /* a little bigger than the intro text */
+    letter-spacing: .04em;
+    color: #000;
+    text-decoration: none;
+  }
+  /* double line on hover */
+  .hero-menu a::before,
+  .hero-menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #000;
+    transition: width .3s ease;
+  }
+  .hero-menu a::before { bottom: 2px; }
+  .hero-menu a::after  { bottom: -2px; }
+  .hero-menu a:hover::before,
+  .hero-menu a:hover::after,
+  .hero-menu a:focus-visible::before,
+  .hero-menu a:focus-visible::after { width: 100%; }
+
+  @media (max-width: 520px) {
+    .hero-menu a { font-size: 1.1rem; }
+    .hero-menu ul { gap: .4rem 1.1rem; }
+  }
+</style>
+<!-- END HERO NAV -->
+      <p class="hero-role">Computer Science Graduate | UI/UX Designer | Interaction Design</p> <!-- EDIT: your name -->
+      <h1><span class="wine-text">Designing digital experiences around people.</span></h1>
+      <p class="hero-intro">I'm a UI/UX and Interaction Designer exploring how everyday digital products can feel clearer, calmer and more human.</p>
+      <p class="hero-support"><span class="gray-text">Selected explorations in interaction design, navigation, public transport and adaptive digital experiences.</span></p>
+      <a class="btn" href="#projects">View Projects</a>
+    </div>
+
+<!-- ============ HANGING ID CARD (final) ============
+     ONE block = HTML + CSS + JS. Replace your OLD card block with this whole thing.
+     (Old block = from the "HANGING ID CARD" comment / the first <link rel="preconnect"> line  ->  down to its </script>)
+     EDIT: name, role, headline, coordinates and the photo src are in the HTML.
+     COLOURS: --mjc-strap (ribbon), --mjc-paper (card). Photo crop: --mjc-photo-y in the CSS. -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+<section id="mj-card" aria-label="Portfolio ID card">
+  <div class="mjc-anchor" aria-hidden="true"></div>
+<p class="mjc-hint">Drag to swing &nbsp;·&nbsp; Click to flip</p>
+<div class="mjc-swing" id="mjcSwing">
+    <div class="mjc-strap" id="mjcStrap" aria-hidden="true"></div>
+    <div class="mjc-ring" aria-hidden="true"></div>
+
+    <div class="mjc-hang" id="mjcHang">
+      <div class="mjc-stem" aria-hidden="true"></div>
+      <div class="mjc-plate" aria-hidden="true"></div>
+
+      <div class="mjc-body">
+        <div class="mjc-cast" aria-hidden="true"></div>
+
+        <div class="mjc-card" id="mjcCard" role="button" tabindex="0" aria-label="Portfolio ID card. Press Enter to flip.">
+          <div class="mjc-inner">
+  
+          <!-- FRONT -->
+<div class="mjc-face mjc-front">
+  <div class="mjc-name">MANASI SANJAY JAWALE</div>
+  <div class="mjc-photo">
+    <img id="mjcPhoto" alt="Portrait of Manasi Jawale" draggable="false" src="assets/profile.jpeg">
+  </div>
+
+  <div class="mjc-role">UI/UX &amp; Interaction Designer</div>
+    
+</div>
+
+<!-- BACK -->
+
+            <!-- BACK -->
+            <div class="mjc-face mjc-back">
+              <div class="mjc-meta"><span></span><span>NO. 001</span></div>
+              <div class="mjc-dots" id="mjcDots" aria-hidden="true"></div>
+              <div class="mjc-role">jawalemanasi17@gmail.com</div>
+              <div class="mjc-meta"><span>19.0760° N, 72.8777° E</span><span>INDIA</span></div>
+            </div>
+          </div>
+         </div>
+        
+      </div>
+      </div>
+  </div>
+
+</section>
+
+<style>
+/* Two-column fallback for the hero. :where() has zero specificity, so if your style.css
+   already defines .hero-grid, YOUR rules win and nothing changes. Delete these 2 rules if not needed. */
+:where(.hero-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;align-items:center}
+@media (max-width:800px){:where(.hero-grid){grid-template-columns:1fr}}
+
+#mj-card{
+  --mjc-ink:#111;--mjc-paper:#f4f5f7;--mjc-strap:#8e9120;
+  --mjc-offset:-3vw;                                  /* shift the whole card left (-) / right (+); more room to swing right */
+  --mjc-w:clamp(220px,min(320px,78vw,calc((100vh - 280px) / 1.47)),320px);
+  --mjc-sw:calc(var(--mjc-w) * .22);                  /* ribbon width */
+  --mjc-hs:clamp(105px,20vh,190px);                    /* ribbon length */
+  position:relative;left:var(--mjc-offset);overflow:visible;
+  min-height:calc(var(--mjc-hs) + var(--mjc-sw) * 1.4 + var(--mjc-w) * 1.47 + 90px);
+  display:flex;flex-direction:column;align-items:center;
+  font-family:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
+  user-select:none;-webkit-user-select:none;
+}
+#mj-card *{box-sizing:border-box;font-family:inherit}
+
+/* small fixing bracket at the top */
+#mj-card .mjc-anchor{
+  position:absolute;top:0;left:50%;z-index:3;width:calc(var(--mjc-sw) + 14px);height:16px;
+  transform:translateX(-50%);border-radius:0 0 7px 7px;
+  background:linear-gradient(#c3c8cf,#7d838c);box-shadow:0 3px 6px rgba(0,0,0,.25);
+}
+
+/* everything that swings (pivot = top of ribbon) */
+#mj-card .mjc-swing{
+  position:relative;margin-top:8px;width:var(--mjc-w);
+  display:flex;flex-direction:column;align-items:center;
+  transform-origin:50% 0;will-change:transform;cursor:grab;touch-action:pan-y;
+}
+#mj-card .mjc-swing.mjc-drag{cursor:grabbing}
+
+/* flat olive ribbon with clover print (like the reference) */
+#mj-card .mjc-strap{
+  flex:none;position:relative;z-index:1;width:var(--mjc-sw);height:var(--mjc-hs);
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.2),rgba(0,0,0,0) 14%,rgba(0,0,0,0) 86%,rgba(0,0,0,.2)),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='%23161906'><circle cx='50' cy='38' r='12'/><circle cx='62' cy='50' r='12'/><circle cx='50' cy='62' r='12'/><circle cx='38' cy='50' r='12'/><circle cx='50' cy='50' r='10'/></g></svg>") center top/100% auto repeat-y,
+    var(--mjc-strap);
+  filter:drop-shadow(9px 11px 6px rgba(0,0,0,.2));
+}
+/* silver ring through the end of the ribbon */
+#mj-card .mjc-ring{
+  flex:none;position:relative;z-index:3;
+  width:calc(var(--mjc-sw) * .5);height:calc(var(--mjc-sw) * .5);margin-top:calc(var(--mjc-sw) * -.25);
+  border:3px solid #aeb4bc;border-radius:50%;
+  box-shadow:0 1px 2px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.55);
+}
+
+/* stem + plate + card swing together, a little behind the ribbon */
+#mj-card .mjc-hang{
+  position:relative;width:100%;margin-top:calc(var(--mjc-sw) * -.1);
+  display:flex;flex-direction:column;align-items:center;
+  transform-origin:50% 0;will-change:transform;
+}
+#mj-card .mjc-stem{
+  flex:none;width:calc(var(--mjc-sw) * .22);height:calc(var(--mjc-sw) * .8);z-index:1;border-radius:3px 3px 0 0;
+  background:linear-gradient(90deg,#8d939b,#e6e9ed 45%,#8d939b);box-shadow:2px 3px 3px rgba(0,0,0,.22);
+}
+#mj-card .mjc-plate{
+  flex:none;position:relative;z-index:3;width:calc(var(--mjc-sw) * .85);height:calc(var(--mjc-sw) * .11);min-height:6px;
+  border-radius:3px;background:linear-gradient(#e6e9ed,#8d939b);box-shadow:0 2px 3px rgba(0,0,0,.3);
+}
+#mj-card .mjc-body{position:relative;width:100%;margin-top:-3px}
+
+/* soft shadow the card throws on the page; it narrows while the card flips */
+#mj-card .mjc-cast{
+  position:absolute;left:5%;right:5%;top:14px;bottom:-6px;z-index:0;pointer-events:none;
+  border-radius:16px;background:rgba(0,0,0,.28);
+  filter:blur(var(--mjc-blur,12px));transform:translate(var(--mjc-sx,18px),var(--mjc-sy,20px));
+}
+#mj-card .mjc-body.mjc-flipping .mjc-cast{animation:mjcCast .62s linear}
+@keyframes mjcCast{0%{scale:1 1}42%{scale:.1 1}58%{scale:.1 1}100%{scale:1 1}}
+
+/* card + FLIP (plain 2D: card narrows to a line, faces swap, card widens; no 3D needed) */
+#mj-card .mjc-card{position:relative;z-index:1;width:100%;aspect-ratio:320/470;outline-offset:8px}
+#mj-card .mjc-inner{position:relative;width:100%;height:100%}
+#mj-card .mjc-body.mjc-flipping .mjc-inner{animation:mjcFlip .62s linear}
+@keyframes mjcFlip{
+  0%{transform:scaleX(1);animation-timing-function:cubic-bezier(.5,0,.9,.6)}
+  42%{transform:scaleX(.02)}
+  58%{transform:scaleX(.02);animation-timing-function:cubic-bezier(.1,.4,.5,1)}
+  100%{transform:scaleX(1)}
+}
+#mj-card .mjc-face{
+  position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;
+  padding:1.6rem 1.1rem 1.1rem;border-radius:12px;
+  background:var(--mjc-paper);color:var(--mjc-ink);
+  box-shadow:0 0 0 1px rgba(0,0,0,.06);
+}
+#mj-card .mjc-back{display:none}
+#mj-card .mjc-card.mjc-flipped .mjc-front{display:none}
+#mj-card .mjc-card.mjc-flipped .mjc-back{display:flex}
+#mj-card .mjc-face::after{ /* plastic sheen */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.5) 45%,rgba(255,255,255,0) 60%);
+  background-size:250% 100%;background-position:var(--mjc-sh,50%) 0;
+}
+#mj-card .mjc-front::after{opacity:var(--mjc-shop,0)}  /* front: reflection only while moving, perfectly clean when still */
+
+/* FRONT: name + role never move; the photo is out of the layout so any photo fits the frame */
+#mj-card .mjc-name{flex:none;margin:0;font-size:clamp(1.15rem,4.6vw,1.45rem);font-weight:700;letter-spacing:-.02em;line-height:1.05;text-align:left}
+#mj-card .mjc-photo{
+  --mjc-photo-y:18%;                                 /* crop: 0% = top of photo, 100% = bottom */
+  position:relative;flex:1 1 0;min-height:0;margin:.8rem 0;border-radius:10px;overflow:hidden;
+  background:linear-gradient(#e8eaee,#dcdfe5);
+}
+#mj-card .mjc-photo img{
+  position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;padding:0;border:0;border-radius:0;
+  object-fit:cover;object-position:50% var(--mjc-photo-y);filter:none !important;pointer-events:none;
+}
+#mj-card .mjc-role{flex:none;width:100%;margin:0;font-size:clamp(.8rem,3.4vw,.95rem);font-weight:500;line-height:1.2;text-align:left}
+
+/* BACK */
+#mj-card .mjc-meta{display:flex;justify-content:space-between;gap:.5rem;margin:0;font:500 .6rem 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.06em}
+#mj-card .mjc-dots{
+  flex:1;min-height:0;margin:.9rem 0;
+  background-image:radial-gradient(circle,var(--mjc-ink) 1.5px,transparent 2px);background-size:9px 9px;
+  -webkit-mask-image:radial-gradient(circle at var(--mx,50%) var(--my,35%),#000 0,rgba(0,0,0,.12) 70%);
+          mask-image:radial-gradient(circle at var(--mx,50%) var(--my,35%),#000 0,rgba(0,0,0,.12) 70%);
+}
+#mj-card .mjc-headline{margin:0 0 .9rem;font-size:clamp(1.2rem,4.8vw,1.5rem);font-weight:700;line-height:1.08;letter-spacing:-.02em}
+
+/* instruction line: fixed to the section, never moves with the card */
+#mj-card .mjc-hint{position:absolute;left:0;right:0;bottom:1.25rem;margin:0;text-align:center;font-size:.85rem;opacity:.6;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  #mj-card .mjc-body.mjc-flipping .mjc-inner,#mj-card .mjc-body.mjc-flipping .mjc-cast{animation:none}
+}
+</style>
+
+<script>
+(function(){
+  var root=document.getElementById('mj-card'),
+      swing=document.getElementById('mjcSwing'),
+      strap=document.getElementById('mjcStrap'),
+      hang=document.getElementById('mjcHang'),
+      card=document.getElementById('mjcCard'),
+      dots=document.getElementById('mjcDots');
+  if(!root||!swing||!hang||!card)return;
+  var body=card.parentNode;
+
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var D=180/Math.PI;
+
+  /* physics (radians). th > 0 means the card is swung to the RIGHT.
+     th = whole ribbon+card, r = card lag behind the ribbon, tw = twist */
+  var th=0,om=0,r=0,rv=0,tw=0,tv=0;
+
+  /* tuning: c1 lower = longer swing | kap higher = card lags more | idle amp = resting sway */
+  var W2=30,c1=.9,q1=.05;
+  var Wr2=80,cr=2.2,kap=.8;
+  var Wt2=50,ct=1.8,kt=6;
+  var IDLE=1;                       /* 0 = completely still when at rest, 1 = gentle breeze, 2 = stronger */
+
+  var drag=false,tgt=0,downTarget=null,sx=0,sy=0,st=0,px=0,py=0,lim=[.5,.5];
+  var raf=0,last=0,visible=true,T0=performance.now(),flipping=false;
+
+  function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
+
+  /* how far it may swing each way before the card would leave the screen (never cut, never a scrollbar) */
+  function limits(){
+    var vw=document.documentElement.clientWidth,b=root.getBoundingClientRect();
+    var cx=b.left+swing.offsetLeft+swing.offsetWidth/2,L=swing.offsetHeight,hw=card.offsetWidth/2,m=28;
+    function find(room){
+      var lo=0,hi=1.15;
+      for(var i=0;i<18;i++){
+        var a=(lo+hi)/2;
+        if(L*Math.sin(a)+hw*Math.cos(a)<=room)lo=a;else hi=a;
+      }
+      return Math.max(lo,.12);
+    }
+    return [find(cx-m),find(vw-cx-m)];         /* [left, right] */
+  }
+
+  function lag(h,acc){
+    rv+=(-Wr2*r-cr*rv-kap*acc)*h; r+=rv*h;
+    tv+=(-Wt2*tw-ct*tv+kt*om)*h;  tw=clamp(tw+tv*h,-.7,.7);
+    r=clamp(r,-.8,.8);
+  }
+  function step(h,t){
+    var idle=reduce?0:IDLE*(.8*Math.sin(t*.9)+.5*Math.sin(t*1.7+1.3)+.25*Math.sin(t*2.9+.4));
+    var acc=-W2*Math.sin(th)-c1*om-q1*om*Math.abs(om)+idle;
+    om+=acc*h; th+=om*h;
+    if(th>lim[1]){th=lim[1];if(om>0)om=-om*.35;}
+    if(th<-lim[0]){th=-lim[0];if(om<0)om=-om*.35;}
+    lag(h,acc);
+  }
+  function render(){
+    swing.style.transform='rotate('+(-th*D).toFixed(2)+'deg)';
+    strap.style.transform='scaleX('+Math.cos(tw*.9).toFixed(3)+')';
+    hang.style.transform='rotate('+(-r*D).toFixed(2)+'deg) scaleX('+Math.cos(tw).toFixed(3)+')';
+    var a=Math.abs(th*D);
+    hang.style.setProperty('--mjc-sx',(18+th*D*.5).toFixed(1)+'px');
+    hang.style.setProperty('--mjc-sy',(20-a*.25).toFixed(1)+'px');
+    hang.style.setProperty('--mjc-blur',(12+a*.3).toFixed(1)+'px');
+    hang.style.setProperty('--mjc-shop',clamp((Math.abs(tw*D)-1)/4,0,1).toFixed(2));
+    hang.style.setProperty('--mjc-sh',clamp(50+tw*D*2.2,0,100).toFixed(1)+'%');
+  }
+  function settled(){
+    return Math.abs(th)<.002&&Math.abs(om)<.01&&Math.abs(r)<.002&&Math.abs(rv)<.01&&Math.abs(tw)<.002&&Math.abs(tv)<.01;
+  }
+  function tick(now){
+    raf=0;
+    var dt=Math.min((now-last)/1000,1/30);last=now;if(dt<=0)dt=1/60;
+    var t=(now-T0)/1000;
+    lim=limits();
+    if(drag){
+      var prev=th,prevOm=om;
+      tgt=clamp(tgt,-lim[0],lim[1]);
+      th+=(tgt-th)*Math.min(1,dt*16);
+      om=om*.6+((th-prev)/dt)*.4;
+      lag(dt,clamp((om-prevOm)/dt,-80,80));
+    }else{
+      step(dt/2,t);step(dt/2,t);
+    }
+    render();
+    if(!visible||document.hidden)return;
+    if((reduce||!IDLE)&&!drag&&settled()){th=om=r=rv=tw=tv=0;render();return;}
+    raf=requestAnimationFrame(tick);
+  }
+  function start(){
+    if(raf||!visible||document.hidden)return;
+    last=performance.now();raf=requestAnimationFrame(tick);
+  }
+
+  function pivot(){
+    var b=root.getBoundingClientRect();
+    px=b.left+swing.offsetLeft+swing.offsetWidth/2;
+    py=b.top+swing.offsetTop;
+  }
+
+  /* flip: card narrows to a line, faces swap at the middle, card widens again */
+  var FD=620;
+  function flip(){
+    if(flipping)return;
+    if(reduce){card.classList.toggle('mjc-flipped');return;}
+    flipping=true;body.classList.add('mjc-flipping');
+    setTimeout(function(){card.classList.toggle('mjc-flipped');},FD/2);
+    setTimeout(function(){body.classList.remove('mjc-flipping');flipping=false;},FD+30);
+  }
+
+  swing.addEventListener('dragstart',function(e){e.preventDefault();});
+  swing.addEventListener('pointerdown',function(e){
+    if(e.button>0)return;
+    if(e.pointerType==='mouse')e.preventDefault();
+    drag=true;downTarget=e.target;pivot();
+    sx=e.clientX;sy=e.clientY;st=performance.now();tgt=th;
+    swing.classList.add('mjc-drag');
+    try{swing.setPointerCapture(e.pointerId);}catch(_){}
+    start();
+  });
+  swing.addEventListener('pointermove',function(e){
+    if(card.classList.contains('mjc-flipped')&&dots){
+      var b=dots.getBoundingClientRect();
+      dots.style.setProperty('--mx',(e.clientX-b.left)+'px');
+      dots.style.setProperty('--my',(e.clientY-b.top)+'px');
+    }
+    if(!drag)return;
+    tgt=Math.atan2(e.clientX-px,Math.max(90,e.clientY-py));    /* pointer to the right => card to the right */
+  });
+  function end(e){
+    if(!drag)return;
+    drag=false;swing.classList.remove('mjc-drag');
+    om=clamp(om,-7,7);
+    var moved=Math.hypot(e.clientX-sx,e.clientY-sy),quick=performance.now()-st<500;
+    /* with pointer capture e.target is always the swing, so check where the press STARTED */
+    if(e.type==='pointerup'&&moved<8&&quick&&card.contains(downTarget)){
+      flip();
+      om+=clamp(-(e.clientX-px)/swing.offsetWidth,-.5,.5)*1.6;
+    }
+    downTarget=null;start();
+  }
+  swing.addEventListener('pointerup',end);
+  swing.addEventListener('pointercancel',end);
+
+  card.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();om+=.5;start();}
+  });
+
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){visible=en[0].isIntersecting;if(visible)start();}).observe(root);
+  }
+  document.addEventListener('visibilitychange',start);
+  window.addEventListener('resize',start);
+
+  /* entrance: card swings in from the right on load */
+  if(!reduce){th=.4;}
+  render();start();
+})();
+</script>
+
+</div>
+  </div>
+</header>
+
+<main>
+
+<!-- SELECTED PROJECTS -->
+<section class="projects" id="projects">
+  <div class="wrap">
+    <h2><span class="olive-text">Selected projects</span></h2>
+
+    <article class="project">
+      <a class="shot shot-sand" href="./edit-with-intent/index.html" aria-label="View Edit With Intent case study">
+        <!-- REPLACE the span below with: <img src="assets/edit-with-intent.jpg" alt="Edit With Intent interface screenshot"> -->
+         <img src="assets/edit-with-intent.jpeg" alt="Edit With Intent interface screenshot"> 
+      </a>
+      <div class="project-text">
+        <p class="cat">Interaction Design | Video Editing</p>
+        <h3>EDIT WITH INTENT</h3>
+        <p>I'm a UI/UX and Interaction Designer exploring how everyday digital products can feel clearer, calmer and more human.</p>
+        <a class="link" href="./edit-with-intent/index.html">View Case Study</a>
+      </div>
+    </article>
+
+    <article class="project flip">
+      <a class="shot shot-plum" href="./via/index.html" aria-label="View VIA case study">
+        <!-- REPLACE the span below with:  -->
+        <img src="assets/via.jpeg" alt="VIA navigation concept screenshot">
+      </a>
+      <div class="project-text">
+        <p class="cat">UX/UI Design | Urban Navigation Concept</p>
+        <h3>VIA</h3>
+        <p>A night-time navigation concept for women that compares routes by time and context, with user-controlled journey sharing and SOS.</p>
+        <a class="link" href="./via/index.html">View Case Study</a>
+      </div>
+    </article>
+
+    <article class="project">
+      <a class="shot shot-carbon" href="./msrtc/index.html" aria-label="View MSRTC case study">
+        <!-- REPLACE the span below with:  -->
+        <img src="assets/msrtc.jpeg" alt="MSRTC public transport screenshot">
+      </a>
+      <div class="project-text">
+        <p class="cat">UX/UI Design | Public Transport</p>
+        <h3>MSRTC</h3>
+        <p>A redesign and exploration of improving the public transport experience through clearer information, more intuitive journeys and easier interaction with transport services.</p>
+        <a class="link" href="./msrtc/index.html">View Case Study</a>
+      </div>
+    </article>
+
+    <article class="project flip">
+      <a class="shot shot-sand" href="./pivot/index.html" aria-label="View PIVOT case study">
+        <!-- REPLACE the span below with:  -->
+        <img src="assets/pivot.jpeg" alt="PIVOT workout interface screenshot">
+      </a>
+      <div class="project-text">
+        <p class="cat">Interaction Design | Fitness Concept</p>
+        <h3>PIVOT</h3>
+        <p>A workout interface for the exact moment fatigue or discomfort hits mid-session: one clear reason, one quick decision, and a plan that adapts.</p>
+        <a class="link" href="./pivot/index.html">View Case Study</a>
+      </div>
+    </article>
+  </div>
+</section>
+<!-- PROJECTS HORIZONTAL SCROLL v4 (side arrow buttons) -->
+<style>
+  /* track + buttons ka container; buttons isi ke andar left/right par baithte hain */
+  .proj-stage{
+    position:relative;
+    padding:0 56px;                 /* buttons ke liye dono side barabar jagah */
+  }
+
+  .proj-btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:5;
+    width:42px;
+    height:42px;
+    display:grid;
+    place-items:center;
+    padding:0;
+    border:1.5px solid var(--carbon,#101211);
+    border-radius:50%;
+    background:var(--almond,#E7D4BB);
+    color:var(--carbon,#101211);
+    cursor:pointer;
+    transition:background .2s ease,color .2s ease,border-color .2s ease,opacity .2s ease;
+  }
+  .proj-btn.prev{ left:0; }
+  .proj-btn.next{ right:0; }
+  .proj-btn svg{
+    width:18px;
+    height:18px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:2;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+  .proj-btn:hover:not(:disabled){
+    background:var(--plum,#48252F);
+    border-color:var(--plum,#48252F);
+    color:var(--almond,#E7D4BB);
+  }
+  .proj-btn:focus-visible{ outline:3px solid var(--plum,#48252F); outline-offset:3px; }
+  .proj-btn:disabled{ opacity:.3; cursor:default; }
+
+  .proj-track{
+    display:flex;
+    gap:2rem;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding:.6rem 0 .75rem;
+    scroll-snap-type:x mandatory;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .proj-track::-webkit-scrollbar{ display:none; }
+
+  /* ab ek time par ek hi poora project dikhta hai, buttons se agla aata hai */
+  .proj-track .project{
+    flex:0 0 100%;
+    grid-template-columns:1.15fr 1fr;
+    gap:2rem;
+    margin-bottom:0 !important;
+    scroll-snap-align:start;
+  }
+  .proj-track .project.flip .shot{ order:0; }
+
+  .proj-track .shot{
+    width:100%;
+    aspect-ratio:4 / 3;
+    transition:none;
+  }
+  .proj-track .shot:hover{ transform:none; }
+  .proj-track .shot img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+  }
+
+  @media (max-width:900px){
+    .proj-stage{ padding:0 44px; }
+    .proj-btn{ width:36px; height:36px; }
+    .proj-track{ gap:1.25rem; }
+    .proj-track .project{ grid-template-columns:1fr; gap:1.25rem; }
+  }
+  @media (prefers-reduced-motion:reduce){ .proj-btn{ transition:none; } }
+</style>
+
+<script>
+(function(){
+  var sec=document.getElementById('projects');
+  if(!sec)return;
+  var wrap=sec.querySelector('.wrap');
+  var items=wrap.querySelectorAll(':scope > .project');
+  if(!items.length)return;
+
+  var stage=document.createElement('div');
+  stage.className='proj-stage';
+  var track=document.createElement('div');
+  track.className='proj-track';
+
+  items[0].parentNode.insertBefore(stage,items[0]);
+  stage.appendChild(track);
+  items.forEach(function(p){track.appendChild(p);});
+
+  var prev=document.createElement('button');
+  prev.type='button';
+  prev.className='proj-btn prev';
+  prev.setAttribute('aria-label','Previous project');
+  prev.innerHTML='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
+
+  var next=document.createElement('button');
+  next.type='button';
+  next.className='proj-btn next';
+  next.setAttribute('aria-label','Next project');
+  next.innerHTML='<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+
+  stage.appendChild(prev);
+  stage.appendChild(next);
+
+  function stepSize(){
+    var gap=parseFloat(getComputedStyle(track).columnGap)||0;
+    return items[0].offsetWidth+gap;
+  }
+  function go(dir){
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.scrollBy({left:dir*stepSize(),behavior:reduce?'auto':'smooth'});
+  }
+  function update(){
+    var max=track.scrollWidth-track.clientWidth;
+    prev.disabled=track.scrollLeft<=2;
+    next.disabled=track.scrollLeft>=max-2;
+  }
+
+  prev.addEventListener('click',function(){go(-1);});
+  next.addEventListener('click',function(){go(1);});
+  track.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  update();
+})();
+</script>
+<!-- END PROJECTS HORIZONTAL SCROLL v4 -->
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <h2><span class="olive-text">About Me</span></h2>
+    <div>
+      <p>I'm a Computer Science graduate who builds working prototypes of what I design. Code taught me how systems behave; design taught me how people feel using them. I want to bridge both through Design & Interaction, ideally within Germany's research-driven, human-centred design culture. My interest in UI/UX and Interaction Design lies in understanding how people interact with digital systems and how thoughtful design can make those experiences more intuitive, accessible and meaningful.</p>
+      <p>Through independent design projects, I explore interface design, interaction flows, design problem-solving and prototyping, combining my technical background with a growing interest in human-centred design.</p>
+      <p class="about-links">
+        
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <!-- ============ SKILLS & TOOLS SECTION ============
+     Paste this whole block in place of your current Skills section.
+     Colours: change the 3 values in --sf-accent / --sf-tint / --sf-line below to match your site.
+     Text colour and font are inherited from your page, so it won't clash. -->
+
+<section id="skills" class="skills-flow" aria-labelledby="skills-title">
+  <h2 id="skills-title">Skills</h2>
+  <p class="sf-intro">How a project moves from problem to prototype, and what I use at each step.</p>
+
+  <ol class="sf-track">
+    <li class="sf-step" style="--i:0">
+      <span class="sf-node" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg>
+      </span>
+      <h3>Understand</h3>
+      <ul class="sf-skills">
+        <li>UX research &amp; design exploration</li>
+        <li>Design problem solving</li>
+      </ul>
+    </li>
+
+    <li class="sf-step" style="--i:1">
+      <span class="sf-node" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg>
+      </span>
+      <h3>Design</h3>
+      <ul class="sf-skills">
+        <li>Interaction design</li>
+        <li>User flow design</li>
+        <li>Wireframing</li>
+        <li>UI &amp; interface design</li>
+      </ul>
+      <div class="sf-tools" aria-label="Design tools">
+        <span>Figma</span><span>Canva</span>
+      </div>
+    </li>
+
+    <li class="sf-step" style="--i:2">
+      <span class="sf-node" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/></svg>
+      </span>
+      <h3>Build</h3>
+      <ul class="sf-skills">
+        <li>Prototyping</li>
+      </ul>
+      <div class="sf-tools" aria-label="Build tools">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<style>
+.skills-flow{
+  --sf-accent:#2f7d6d;                                   /* main colour: nodes, line, hover */
+  --sf-tint:color-mix(in srgb,var(--sf-accent) 12%,transparent);  /* soft fill */
+  --sf-line:color-mix(in srgb,currentColor 18%,transparent);      /* borders */
+  max-width:1000px;margin:0 auto;padding:4rem 1.5rem;
+}
+.skills-flow h2{margin:0 0 .5rem}
+.sf-intro{margin:0 0 3rem;max-width:56ch;opacity:.75}
+
+.sf-track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.sf-step{position:relative;padding-top:80px}
+.sf-step h3{margin:0 0 .75rem}
+
+/* node */
+.sf-node{
+  position:absolute;top:0;left:0;width:56px;height:56px;border-radius:50%;
+  display:grid;place-items:center;background:var(--sf-tint);border:2px solid var(--sf-accent);
+}
+.sf-node svg{width:26px;height:26px;fill:none;stroke:var(--sf-accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* dashed connector to the next node */
+.sf-step:not(:last-child)::after{
+  content:"";position:absolute;top:27px;left:68px;height:2px;
+  width:calc(100% + 2rem - 80px);
+  background:repeating-linear-gradient(90deg,var(--sf-accent) 0 6px,transparent 6px 12px);
+  transform-origin:left center;
+}
+
+/* skills list */
+.sf-skills{list-style:none;margin:0 0 1rem;padding:0}
+.sf-skills li{padding:.45rem 0;border-bottom:1px solid var(--sf-line)}
+
+/* tool chips */
+.sf-tools{display:flex;flex-wrap:wrap;gap:.5rem}
+.sf-tools span{
+  padding:.3rem .8rem;border-radius:999px;border:1px solid var(--sf-accent);
+  background:var(--sf-tint);font-size:.9em;
+  transition:transform .2s ease,background .2s ease,color .2s ease;
+}
+.sf-tools span:hover{transform:translateY(-3px);background:var(--sf-accent);color:#fff}
+
+/* ONE entrance moment: the flow draws itself once when scrolled into view.
+   Only active when JS runs, so content is never hidden without it. */
+.sf-track.sf-anim .sf-node{opacity:0;transform:scale(.6)}
+.sf-track.sf-anim .sf-step:not(:last-child)::after{transform:scaleX(0)}
+.sf-track.sf-anim .sf-step h3,
+.sf-track.sf-anim .sf-skills,
+.sf-track.sf-anim .sf-tools{opacity:0}
+
+.sf-track.sf-in .sf-node{
+  opacity:1;transform:none;
+  transition:opacity .4s ease,transform .5s cubic-bezier(.34,1.56,.64,1);
+  transition-delay:calc(var(--i)*.55s);
+}
+.sf-track.sf-in .sf-step:not(:last-child)::after{
+  transform:none;transition:transform .5s ease-out;
+  transition-delay:calc(var(--i)*.55s + .35s);
+}
+.sf-track.sf-in .sf-step h3,
+.sf-track.sf-in .sf-skills,
+.sf-track.sf-in .sf-tools{
+  opacity:1;transition:opacity .5s ease;transition-delay:calc(var(--i)*.55s + .2s);
+}
+
+/* mobile: vertical flow */
+@media (max-width:720px){
+  .sf-track{grid-template-columns:1fr;gap:2.5rem}
+  .sf-step{padding:0 0 0 80px;min-height:56px}
+  .sf-step:not(:last-child)::after{
+    top:66px;left:27px;width:2px;height:calc(100% + 2.5rem - 76px);
+    background:repeating-linear-gradient(180deg,var(--sf-accent) 0 6px,transparent 6px 12px);
+    transform-origin:center top;
+  }
+  .sf-track.sf-anim .sf-step:not(:last-child)::after{transform:scaleY(0)}
+}
+
+/* respect reduced-motion settings */
+@media (prefers-reduced-motion:reduce){
+  .sf-track *,.sf-track *::after{transition:none!important}
+  .sf-track.sf-anim .sf-node,.sf-track.sf-anim .sf-step h3,
+  .sf-track.sf-anim .sf-skills,.sf-track.sf-anim .sf-tools{opacity:1;transform:none}
+  .sf-track.sf-anim .sf-step:not(:last-child)::after{transform:none}
+}
+</style>
+
+<script>
+(function(){
+  var track=document.querySelector('.sf-track');
+  if(!track)return;
+  track.classList.add('sf-anim');
+  if(!('IntersectionObserver' in window)){track.classList.add('sf-in');return;}
+  var io=new IntersectionObserver(function(entries){
+    if(entries[0].isIntersecting){track.classList.add('sf-in');io.disconnect();}
+  },{threshold:.3});
+  io.observe(track);
+})();
+</script>
+</section>
+
+</main>
+
+<!-- CONTACT -->
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2><span class="wine-text">Let's connect...</span> </h2>
+    <ul class="contact-list">
+      <li><span>Email</span> <a href="mailto:jawalemanasi17@gmail.com">jawalemanasi17@gmail.com</a></li> <!-- EDIT: your email (both places) -->
+      
+      
+    </ul>
+    <p class="fine">&copy; MANASI</p>
+  </div>
+</footer>
+<!-- SOFT CURSOR TRAIL EFFECT -->
+<style>
+  #cursor-trail-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 99999;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #cursor-trail-canvas {
+      display: none;
+    }
+  }
+</style>
+
+<canvas id="cursor-trail-canvas"></canvas>
+
+<script>
+(() => {
+  const canvas = document.getElementById("cursor-trail-canvas");
+  const ctx = canvas.getContext("2d");
+
+  let width, height, dpr;
+  const particles = [];
+  let mouse = { x: 0, y: 0 };
+  let lastPoint = null;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  resize();
+  window.addEventListener("resize", resize);
+
+  function createParticle(x, y, dx, dy) {
+    particles.push({
+      x,
+      y,
+      vx: dx * 0.15 + (Math.random() - 0.5) * 0.5,
+      vy: dy * 0.15 + (Math.random() - 0.5) * 0.5,
+      life: 1,
+      decay: 0.012 + Math.random() * 0.018,
+      size: 2 + Math.random() * 5,
+      hue: 35 + Math.random() * 15
+    });
+  }
+
+  window.addEventListener("mousemove", (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+
+    if (lastPoint) {
+      const dx = mouse.x - lastPoint.x;
+      const dy = mouse.y - lastPoint.y;
+      const distance = Math.hypot(dx, dy);
+
+      const steps = Math.max(1, Math.floor(distance / 5));
+
+      for (let i = 0; i < steps; i++) {
+        const t = i / steps;
+
+        createParticle(
+          lastPoint.x + dx * t,
+          lastPoint.y + dy * t,
+          dx,
+          dy
+        );
+      }
+    }
+
+    lastPoint = { x: mouse.x, y: mouse.y };
+  });
+
+  window.addEventListener("mouseleave", () => {
+    lastPoint = null;
+  });
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+
+      p.x += p.vx;
+      p.y += p.vy;
+      p.life -= p.decay;
+
+      if (p.life <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+
+      ctx.fillStyle = `rgba(72, 37, 47, ${p.life * 0.35})`;
+ctx.shadowColor = `rgba(72, 37, 47, ${p.life * 0.8})`;
+
+      ctx.fill();
+    }
+
+    ctx.shadowBlur = 0;
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+})();
+</script>
+<!-- END SOFT CURSOR TRAIL -->
+</body>
+</html>

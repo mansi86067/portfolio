@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stop-time clarity — a UX case study on Maharashtra bus booking</title>
+<meta name="description" content="A personal UX case study on making scheduled stop times clear when choosing boarding and alighting stops in a Maharashtra government bus booking app.">
+<link rel="stylesheet" href="style.css">
+</head><body>
+
+<header class="top"><div class="in">
+ <a class="brand" href="#top"><i></i><span>Stop-time clarity · Case study</span></a>
+ <button id="tocbtn" aria-expanded="false" aria-controls="toc">Contents</button>
+</div><div id="prog"></div></header>
+<nav id="toc" aria-label="Case study sections"><ol id="tocl"></ol></nav>
+<nav id="rail" aria-hidden="true"></nav>
+<a class="fl" id="back" href="../index.html">← Back to Portfolio</a>
+<a class="fl" id="proto" href="prototype/index.html">Explore Interactive Prototype →</a>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+ <div>
+  <div class="eyebrow" style="color:#fff;opacity:.85">UX case study · Personal project</div>
+  <h1>Knowing when the bus reaches <em style="font-style:normal;color:#121212">my</em> stop.</h1>
+  <p class="lead">Redesigning how passengers choose boarding and alighting stops in a Maharashtra government bus booking app, so that scheduled times are visible, consistent and easy to understand.</p>
+  <div class="meta">
+   <div><b>Focus</b>Boarding and alighting stop selection</div>
+   <div><b>Role</b>Designer and front-end developer</div>
+   <div><b>Output</b>Clickable mobile prototype</div>
+   <div><b>Status</b>Proposed design, not yet user-tested</div>
+  </div>
+  <div style="margin-top:36px;display:flex;gap:12px;flex-wrap:wrap">
+   <a class="btn w" href="prototype/index.html">Explore Interactive Prototype</a>
+   <a class="btn g" style="border-color:#fff" href="#existing">See the problem</a>
+  </div>
+ </div>
+ <div class="ph"><div class="scr"><img src="assets/final-1-boarding.png" alt="Final design: boarding stop list with scheduled arrival times in separate blocks"></div></div>
+</div></div>
+
+<section id="intro" data-t="Introduction"><div class="wrap">
+ <div class="eyebrow">01 — Introduction</div>
+ <h2>One screen, one question: when does the bus reach my stop?</h2>
+ <p class="sub">This project looks at a single moment in a government bus booking app: choosing where to board and where to get off. It asks whether the way stop times are shown helps a passenger feel sure about their choice.</p>
+ <div class="cols">
+  <div class="card rv"><div class="k">Investigates</div><p>How scheduled times are presented next to stop names in the boarding and alighting lists.</p></div>
+  <div class="card rv"><div class="k">Does not cover</div><p>Payments, seat selection, live tracking or the rest of the booking flow. The scope is deliberately small.</p></div>
+  <div class="card rv"><div class="k">Produces</div><p>A redesigned three-screen flow and a working prototype built in HTML, CSS and JavaScript.</p></div>
+ </div>
+</div></section>
+
+<section id="personal" data-t="Personal context"><div class="wrap">
+ <div class="eyebrow">02 — Personal context</div>
+ <h2>It started with using the app myself.</h2>
+ <div class="narrow">
+  <p class="sub">I am a passenger of this system. When I booked a ticket I had to scroll a long list of stops and work out two things: where and when the bus would reach my boarding stop, and when I would arrive at my destination.</p>
+  <p class="sub">Nothing was broken in a dramatic way. The information was mostly there, but finding it took effort, and that effort sat at the exact point where I needed to feel confident. This project is my attempt to remove that effort, for myself and for anyone else using the same app.</p>
+ </div>
+ <p class="quote">Public digital services should make the simple thing, knowing your stop and your time, simple.</p>
+</div></section>
+
+<section id="existing" data-t="Existing experience"><div class="wrap">
+ <div class="eyebrow">03 — Existing experience</div>
+ <h2>What the current screens show.</h2>
+ <p class="sub">These are screenshots I captured from the existing app. Every observation in this case study is drawn from them and from my own use.</p>
+ <div class="ph-row">
+  <figure class="ph"><div class="scr"><img src="assets/original-1-boarding.jpg" alt="Existing app: boarding stop list, 27 stops" loading="lazy"></div><figcaption class="cap">Boarding list, 27 stops</figcaption></figure>
+  <figure class="ph"><div class="scr"><img src="assets/original-2-boarding-end.jpg" alt="Existing app: end of the boarding stop list" loading="lazy"></div><figcaption class="cap">Boarding list, scrolled</figcaption></figure>
+  <figure class="ph"><div class="scr"><img src="assets/original-3-alighting.jpg" alt="Existing app: alighting stop list, 9 stops" loading="lazy"></div><figcaption class="cap">Alighting list, 9 stops</figcaption></figure>
+  <figure class="ph"><div class="scr"><img src="assets/original-4-route-details.jpg" alt="Existing app: Route Details dialog listing stop names" loading="lazy"></div><figcaption class="cap">Route Details dialog</figcaption></figure>
+ </div>
+ <div class="cols">
+  <div class="card rv"><div class="k">Each stop is one long string</div><p>Marathi name, stop code, English name, city, district and time are joined together in a single line of text.</p></div>
+  <div class="card rv"><div class="k">The time is at the very end</div><p>It sits in brackets after the district, which is exactly where long names get cut off.</p></div>
+  <div class="card rv"><div class="k">Route Details has no times</div><p>The route dialog lists stop names in order, but shows no times beside them.</p></div>
+ </div>
+</div></section>
+
+<section id="research" data-t="Research"><div class="wrap">
+ <div class="eyebrow">04 — Research</div>
+ <h2>Small, honest evidence base.</h2>
+ <p class="sub">I did not run interviews, surveys or usability tests. The research for this project is what is listed below, and nothing more.</p>
+ <div class="cols">
+  <div class="card rv"><span class="pill g">Used</span><h3 style="margin-top:12px">First-hand use</h3><p>My own experience selecting stops while booking in the existing app.</p></div>
+  <div class="card rv"><span class="pill g">Used</span><h3 style="margin-top:12px">Screenshots</h3><p>Four captured screens: boarding list (two scroll positions), alighting list and Route Details.</p></div>
+  <div class="card rv"><span class="pill g">Used</span><h3 style="margin-top:12px">Heuristic review</h3><p>My own review of those screens for readability, labelling and information hierarchy.</p></div>
+  <div class="card rv"><span class="pill">Not done</span><h3 style="margin-top:12px">User research</h3><p>No interviews, surveys, analytics or testing with other passengers.</p></div>
+ </div>
+ <div class="callout"><b>Counting from the screenshots:</b> of the 9 boarding stops visible, the time is cut off on 4 (Borivali Nancy Colony, Samatanagar Kandivali East, Goregaon East Police Station, S.R.P. Colony Jogeshwari). In the alighting list, 1 of the 6 visible stops is cut off (Pargaon Khandala). This is a count of my screenshots, not a statistic about all users or devices.</div>
+</div></section>
+
+<section id="problem" data-t="Problem definition"><div class="wrap">
+ <div class="eyebrow">05 — Problem definition</div>
+ <h2>Stop timings are not consistently visible or easy to interpret while selecting stops.</h2>
+ <div class="cols">
+  <div class="card rv"><div class="k">Who</div><p>A passenger booking a bus ticket.</p></div>
+  <div class="card rv"><div class="k">When</div><p>While choosing the boarding and alighting stops, before booking is completed.</p></div>
+  <div class="card rv"><div class="k">Goal</div><p>Make the expected arrival time at the chosen boarding and alighting stops clear.</p></div>
+ </div>
+</div></section>
+
+<section id="opportunity" data-t="Design opportunity"><div class="wrap">
+ <div class="eyebrow">06 — Design opportunity</div>
+ <h2>Treat the time as data, not as part of a name.</h2>
+ <p class="sub">The app already holds every piece of information the passenger needs. The opportunity is in how it is separated, labelled and ordered, not in adding new features.</p>
+ <div class="cols">
+  <div class="card rv"><div class="k">How might we</div><p>Let a passenger find the time for a stop without reading a long name?</p></div>
+  <div class="card rv"><div class="k">How might we</div><p>Make clear what each time means at boarding and at alighting?</p></div>
+  <div class="card rv"><div class="k">How might we</div><p>Let the passenger see the whole journey before they continue?</p></div>
+ </div>
+</div></section>
+
+<section id="objectives" data-t="Design objectives"><div class="wrap">
+ <div class="eyebrow">07 — Design objectives</div>
+ <h2>Five things the design must do.</h2>
+ <div class="cols">
+  <div class="card rv"><div class="k">01</div><p>Show a scheduled time for every stop, in the same place and format.</p></div>
+  <div class="card rv"><div class="k">02</div><p>Make the stop name and the time equally easy to scan.</p></div>
+  <div class="card rv"><div class="k">03</div><p>Explain what the time means, and say it is scheduled, not live.</p></div>
+  <div class="card rv"><div class="k">04</div><p>Offer only valid choices: no alighting stop before boarding.</p></div>
+  <div class="card rv"><div class="k">05</div><p>Show the full journey before the passenger commits.</p></div>
+ </div>
+</div></section>
+
+<section id="existing-journey" data-t="Existing journey"><div class="wrap">
+ <div class="eyebrow">08 — Existing user journey</div>
+ <h2>The journey I investigated.</h2>
+ <p class="sub">Reconstructed from my own use and the four screenshots. Orange outlines mark where effort builds up.</p>
+ <div class="jr">
+  <div class="stp"><div class="b"><div class="n">STEP 1</div><div class="t">Open Select stops</div><div class="d">Boarding tab is active, search field and 27 stops.</div></div></div>
+  <div class="stp fr"><div class="b"><div class="n">STEP 2</div><div class="t">Scroll and read long names</div><div class="d">Look for own stop, then look for its time at the end of the string.</div><span class="f">Friction 1–4</span></div></div>
+  <div class="stp"><div class="b"><div class="n">STEP 3</div><div class="t">Pick boarding stop</div><div class="d">Move to the Alighting tab.</div></div></div>
+  <div class="stp fr"><div class="b"><div class="n">STEP 4</div><div class="t">Scroll alighting list</div><div class="d">Time in brackets, with no label saying what it refers to.</div><span class="f">Friction 5–6</span></div></div>
+  <div class="stp fr"><div class="b"><div class="n">STEP 5</div><div class="t">Check Route Details</div><div class="d">A separate dialog lists the stops in order, without times.</div><span class="f">Friction 7–8</span></div></div>
+  <div class="stp"><div class="b"><div class="n">STEP 6</div><div class="t">Continue</div><div class="d">In the screens I captured, both times are never shown together.</div></div></div>
+ </div>
+</div></section>
+
+<section id="friction" data-t="Friction points"><div class="wrap">
+ <div class="eyebrow">09 — Identified friction points</div>
+ <h2>Eight places where clarity is lost.</h2>
+ <p class="sub">Tap a number on a screen, or an item in the list.</p>
+ <div class="ph-row" id="fr">
+  <div class="ph"><div class="scr"><img src="assets/original-1-boarding.jpg" alt="Annotated boarding list" loading="lazy">
+   <button class="pin" data-n="1" style="left:88%;top:39%">1</button>
+   <button class="pin" data-n="2" style="left:50%;top:50%">2</button>
+   <button class="pin" data-n="3" style="left:42%;top:42.6%">3</button>
+   <button class="pin" data-n="4" style="left:88%;top:63.8%">4</button></div><div class="cap">Boarding list</div></div>
+  <div class="ph"><div class="scr"><img src="assets/original-3-alighting.jpg" alt="Annotated alighting list" loading="lazy">
+   <button class="pin" data-n="5" style="left:90%;top:52%">5</button>
+   <button class="pin" data-n="6" style="left:82%;top:61%">6</button></div><div class="cap">Alighting list</div></div>
+  <div class="ph"><div class="scr"><img src="assets/original-4-route-details.jpg" alt="Annotated Route Details dialog" loading="lazy">
+   <button class="pin" data-n="7" style="left:62%;top:27%">7</button>
+   <button class="pin" data-n="8" style="left:82%;top:84%">8</button></div><div class="cap">Route Details</div></div>
+ </div>
+ <div class="cols" id="frl">
+  <div class="li" data-n="1"><div class="n">1</div><div><b>Time cut off</b><span>The time is the last item in the string, so truncation removes it first.</span></div></div>
+  <div class="li" data-n="2"><div class="n">2</div><div><b>Six data points in one string</b><span>Marathi name, code, English name, city, district and time share a line.</span></div></div>
+  <div class="li" data-n="3"><div class="n">3</div><div><b>Stop code repeated</b><span>It appears inside the name and again as “Stop code”.</span></div></div>
+  <div class="li" data-n="4"><div class="n">4</div><div><b>Truncation is inconsistent</b><span>Some stops show the time and others do not, depending on name length.</span></div></div>
+  <div class="li" data-n="5"><div class="n">5</div><div><b>Same cut-off at alighting</b><span>The pattern repeats on the second step.</span></div></div>
+  <div class="li" data-n="6"><div class="n">6</div><div><b>Time has no label</b><span>Nothing says it is the arrival time at that stop.</span></div></div>
+  <div class="li" data-n="7"><div class="n">7</div><div><b>Names without times</b><span>The route view shows order but not when.</span></div></div>
+  <div class="li" data-n="8"><div class="n">8</div><div><b>List is clipped</b><span>The dialog cuts off mid-stop and has to be scrolled to see the rest.</span></div></div>
+ </div>
+</div></section>
+
+<section id="proposed-journey" data-t="Proposed journey"><div class="wrap">
+ <div class="eyebrow">10 — Proposed user journey</div>
+ <h2>Fewer reads, one clear summary.</h2>
+ <p class="sub">The route-details check disappears, because the summary now shows the stops and times between the two choices.</p>
+ <div class="jr">
+  <div class="stp ok"><div class="b"><div class="n">STEP 1</div><div class="t">Open Select stops</div><div class="d">Same step tabs and search as today.</div></div></div>
+  <div class="stp ok"><div class="b"><div class="n">STEP 2</div><div class="t">Scan time-first cards</div><div class="d">Time in its own block, name beside it.</div><span class="f">Fixes 1–4</span></div></div>
+  <div class="stp ok"><div class="b"><div class="n">STEP 3</div><div class="t">Select and confirm</div><div class="d">Selected card plus a summary line above Continue.</div></div></div>
+  <div class="stp ok"><div class="b"><div class="n">STEP 4</div><div class="t">Choose alighting</div><div class="d">Only later stops, labelled “You arrive”.</div><span class="f">Fixes 5–6</span></div></div>
+  <div class="stp ok"><div class="b"><div class="n">STEP 5</div><div class="t">Review summary</div><div class="d">Both times, duration, timeline and edit links.</div><span class="f">Fixes 7–8</span></div></div>
+  <div class="stp ok"><div class="b"><div class="n">STEP 6</div><div class="t">Continue booking</div><div class="d">Or change either stop and return.</div></div></div>
+ </div>
+</div></section>
+
+<section id="explorations" data-t="Explorations"><div class="wrap">
+ <div class="eyebrow">11 — Design explorations</div>
+ <h2>From one string to separate fields.</h2>
+ <p class="sub">I moved straight to a high-fidelity prototype, so there are no separate wireframes. The key exploration was how to split a stop into parts.</p>
+ <div class="ana">
+  <div class="box"><div class="lbl">Before · one string</div>
+   <div class="raw"><u>बोरीवली नॅन्सी कॉलनी</u> <em>BVINC-</em><u>BORIVALI NANCY COLONY</u><em>-MUMBAI-MUMBAI</em>(<u>23:00</u>)<br><em>Stop code: BVINC</em></div></div>
+  <div class="box"><div class="lbl">After · separate fields</div>
+   <div class="mini"><div class="tm"><small>Bus arrives</small>11:00 PM</div><div><div class="nm">Borivali Nancy Colony</div><div class="cd">Stop code: BVINC</div></div></div>
+   <div class="mini s"><div class="tm"><small>Bus arrives</small>11:01 PM</div><div><div class="nm">Borivali Sukurwadi</div><div class="cd">Stop code: BVISWD</div></div></div></div>
+ </div>
+ <p class="sub" style="font-size:16px">States designed: nothing selected (Continue disabled), boarding selected, alighting list and summary.</p>
+ <div class="ph-row">
+  <figure class="ph"><div class="scr"><img src="assets/final-0-empty.png" alt="Boarding list with nothing selected and Continue disabled" loading="lazy"></div><figcaption class="cap">Nothing selected</figcaption></figure>
+  <figure class="ph"><div class="scr"><img src="assets/final-1-boarding.png" alt="Boarding list with a selected stop" loading="lazy"></div><figcaption class="cap">Stop selected</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="decisions" data-t="Design decisions"><div class="wrap">
+ <div class="eyebrow">12 — Important design decisions</div>
+ <h2>Seven decisions and why.</h2>
+ <div style="margin-top:40px">
+  <div class="dec"><div class="num">1</div><div><h3>Pull the time out of the name</h3><p>The time gets its own block at the left of each card, at the same size on every stop.</p><p class="why"><b>Why:</b> a time at the end of a long string is the first thing truncation removes.</p></div></div>
+  <div class="dec"><div class="num">2</div><div><h3>Say what the time means</h3><p>Boarding cards read “Bus arrives”, alighting cards read “You arrive”, and a note under the search field explains it.</p><p class="why"><b>Why:</b> the same bare number meant different things on the two steps.</p></div></div>
+  <div class="dec"><div class="num">3</div><div><h3>Show selection in three ways</h3><p>Orange border, filled time block and a check mark, plus a summary line above the button.</p><p class="why"><b>Why:</b> colour alone is easy to miss, and the summary confirms the choice without scrolling back.</p></div></div>
+  <div class="dec"><div class="num">4</div><div><h3>Offer only valid alighting stops</h3><p>The alighting list contains only stops after the chosen boarding stop.</p><p class="why"><b>Why:</b> an invalid choice is prevented rather than explained afterwards.</p></div></div>
+  <div class="dec"><div class="num">5</div><div><h3>Add a journey summary</h3><p>Both times, the duration and a timeline of stops, with a Change link for each end.</p><p class="why"><b>Why:</b> it replaces the separate route dialog and lets the passenger check the whole trip before committing.</p></div></div>
+  <div class="dec"><div class="num">6</div><div><h3>Handle midnight explicitly</h3><p>12-hour times, a “Next day” tag and a midnight line in the timeline.</p><p class="why"><b>Why:</b> the sample route leaves at 11:00 PM and arrives after midnight, which a bare time hides.</p></div></div>
+  <div class="dec"><div class="num">7</div><div><h3>Keep what is already familiar</h3><p>Orange header, step tabs, search field and dark rounded cards stay. The repeated code, city and district are removed.</p><p class="why"><b>Why:</b> this is an improvement to one task, not a new app.</p></div></div>
+ </div>
+</div></section>
+
+<section id="final" data-t="Final UI"><div class="wrap">
+ <div class="eyebrow">13 — Final UI</div>
+ <h2>Three screens.</h2>
+ <p class="sub">Captured directly from the working prototype.</p>
+ <div class="ph-row">
+  <figure class="ph"><div class="scr"><img src="assets/final-1-boarding.png" alt="Final boarding screen" loading="lazy"></div><figcaption class="cap">1 · Boarding</figcaption></figure>
+  <figure class="ph"><div class="scr"><img src="assets/final-2-alighting.png" alt="Final alighting screen" loading="lazy"></div><figcaption class="cap">2 · Alighting</figcaption></figure>
+  <figure class="ph"><div class="scr"><img src="assets/final-3-summary.png" alt="Final journey summary screen" loading="lazy"></div><figcaption class="cap">3 · Journey summary</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="compare" data-t="Before and after"><div class="wrap">
+ <div class="eyebrow">14 — Before and after</div>
+ <h2>Same task, clearer screens.</h2>
+ <div class="tabs" id="tabs">
+  <button class="on" data-p="0">Boarding</button><button data-p="1">Alighting</button><button data-p="2">Route and summary</button>
+ </div>
+ <div class="pair on" data-p="0">
+  <div class="ph"><span class="tag b">Before</span><div class="scr"><img src="assets/original-1-boarding.jpg" alt="Before: boarding list" loading="lazy"></div></div>
+  <div class="ph"><span class="tag a">After</span><div class="scr"><img src="assets/final-1-boarding.png" alt="After: boarding list" loading="lazy"></div></div>
+ </div>
+ <div class="pair" data-p="1">
+  <div class="ph"><span class="tag b">Before</span><div class="scr"><img src="assets/original-3-alighting.jpg" alt="Before: alighting list" loading="lazy"></div></div>
+  <div class="ph"><span class="tag a">After</span><div class="scr"><img src="assets/final-2-alighting.png" alt="After: alighting list" loading="lazy"></div></div>
+ </div>
+ <div class="pair" data-p="2">
+  <div class="ph"><span class="tag b">Before</span><div class="scr"><img src="assets/original-4-route-details.jpg" alt="Before: route details dialog" loading="lazy"></div></div>
+  <div class="ph"><span class="tag a">After</span><div class="scr"><img src="assets/final-3-summary.png" alt="After: journey summary" loading="lazy"></div></div>
+ </div>
+ <div class="scroll-x"><table>
+  <tr><th>Aspect</th><th>Existing app</th><th>Proposed design</th></tr>
+  <tr><td>Time</td><td>At the end of a long string, may be cut off</td><td>Own block, same position on every card</td></tr>
+  <tr><td>Meaning of time</td><td>Unlabelled</td><td>“Bus arrives” / “You arrive”, plus a note</td></tr>
+  <tr><td>Alighting choices</td><td>Not shown to be tied to boarding in my screenshots</td><td>Only stops after boarding</td></tr>
+  <tr><td>Whole journey</td><td>Names only in Route Details</td><td>Summary with times, duration and timeline</td></tr>
+  <tr><td>Editing</td><td>Go back through tabs</td><td>Change link on the summary</td></tr>
+ </table></div>
+</div></section>
+
+<section id="prototype" data-t="Working prototype"><div class="wrap">
+ <div class="eyebrow">15 — Working prototype</div>
+ <h2>Try it yourself.</h2>
+ <div class="protobox">
+  <div>
+   <p class="sub" style="margin-top:0">A clickable, mobile-first prototype that runs in the browser with no backend.</p>
+   <ol class="steps"><li>Pick a boarding stop and press Continue.</li><li>Pick an alighting stop and press Show journey summary.</li><li>Use Change to edit either stop, then Continue booking for the mock confirmation.</li></ol>
+   <a class="btn" href="prototype/index.html">Explore Interactive Prototype</a>
+  </div>
+  <div class="frame"><iframe src="prototype/index.html" title="Interactive prototype" loading="lazy"></iframe></div>
+ </div>
+</div></section>
+
+<section id="limits" data-t="Limitations"><div class="wrap">
+ <div class="eyebrow">16 — Limitations</div>
+ <h2>Proposed, not validated.</h2>
+ <p class="sub">Everything below separates what I designed from what has been proven.</p>
+ <div class="lim">
+  <div class="card"><span class="pill o">Proposed, not validated</span><ul>
+   <li>That time-first cards make times faster to find.</li>
+   <li>That the “Bus arrives” and “You arrive” labels are understood.</li>
+   <li>That the summary reduces uncertainty before booking.</li>
+  </ul></div>
+  <div class="card"><span class="pill">Prototype limits</span><ul>
+   <li>The data is illustrative and not an official schedule.</li>
+   <li>I adjusted two sample times and added intermediate stops so the route is in time order.</li>
+   <li>Stop names are in English only; the real app is bilingual.</li>
+   <li>Boarding shows 10 stops, not the 27 in the real list.</li>
+   <li>No live tracking, fares, seats or real booking.</li>
+   <li>No accessibility audit has been done.</li>
+  </ul></div>
+ </div>
+</div></section>
+
+<section id="reflection" data-t="Reflection and future scope"><div class="wrap">
+ <div class="eyebrow">17 — Reflection and future scope</div>
+ <h2>What I would do next.</h2>
+ <div class="narrow"><p class="sub">The main lesson was how much clarity comes from structure. Splitting one string into labelled parts did more than any visual styling could, and it kept the change small enough to stay faithful to the original app.</p></div>
+ <div class="cols">
+  <div class="card rv"><div class="k">Test</div><p>Run short usability sessions with real passengers and compare time-to-find against the original.</p></div>
+  <div class="card rv"><div class="k">Localise</div><p>Add Marathi names and check how time labels behave in both scripts.</p></div>
+  <div class="card rv"><div class="k">Scale</div><p>Handle the full 27-stop list, for example by highlighting stops near the passenger.</p></div>
+  <div class="card rv"><div class="k">Audit</div><p>Check contrast, text scaling and screen-reader behaviour.</p></div>
+ </div>
+ <div style="margin-top:48px"><a class="btn" href="prototype/index.html">Explore Interactive Prototype</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">A personal UX project. All timings are illustrative prototype data, not official Maharashtra State Road Transport schedules. Screenshots of the existing app are shown for critique and portfolio purposes.</div></footer>
+<script src="script.js"></script>
+</body></html>

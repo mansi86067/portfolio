@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIVOT — Adaptive workout decision interface · Case study</title>
+<meta name="description" content="Interaction design case study: PIVOT, a concept for deciding what to do when discomfort or fatigue interrupts a workout.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+  
+<header class="nav">
+  <a class="logo" href="#top">PIVOT</a>
+  <nav aria-label="Case study sections"><a href="#challenge">Challenge</a><a href="#journey">Journey</a><a href="#screens">Screens</a><a href="#decisions">Decisions</a><a href="#limits">Limits</a></nav>
+  <a class="cta sm" href="prototype/index.html">Explore the prototype</a>
+</header>
+<main>
+
+<section class="sec hero bg-b" id="s1">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="mut">Interaction design · Digital product concept</p>
+      <h1>PIVOT</h1>
+      <p class="sub">Adaptive workout decision interface</p>
+      <p class="lead">A concept for the moment mid-workout when discomfort or fatigue appears: one clear check-in, one quick decision, and a workout that adapts instead of pushing on.</p>
+      <a class="cta" href="prototype/index.html">Explore the prototype</a>
+      <dl class="meta">
+        <div><dt>Tools</dt><dd>HTML, CSS, JavaScript, Google Fonts</dd></div>
+        <div><dt>Context</dt><dd>Portfolio project</dd></div>
+      </dl>
+    </div>
+    <div class="phones" id="hero-phones" role="img" aria-label="Three screens from the PIVOT prototype: active workout, check-in and decision"></div>
+  </div>
+</section>
+
+<section class="sec bg-c" id="challenge">
+  <div class="wrap two">
+    <div class="rv"><span class="n">01 · The design challenge</span><h2>A decision at the worst possible moment.</h2>
+      <p class="lead">PIVOT looks at one moment only: unexpected discomfort, fatigue or a change in conditions, in the middle of a session.</p></div>
+    <ul class="facts">
+      <li class="rv"><b>Attention is reduced</b><span>Reading and interpreting take effort when you are working hard.</span></li>
+      <li class="rv"><b>The body is tired</b><span>Sweaty hands and fatigue make precise taps harder.</span></li>
+      <li class="rv"><b>Menus are a burden</b><span>Nobody wants to navigate a complicated interface mid-set.</span></li>
+      <li class="rv"><b>The decision is quick</b><span>The moment passes fast. The interface has seconds, not minutes.</span></li>
+      <li class="rv"><b>Pushing on is not always right</b><span>A fitness interface should not encourage ignoring concerning symptoms.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec bg-w" id="question">
+  <div class="wrap rv"><span class="n">02 · The design question</span>
+    <p class="q">How might we help fitness users make an appropriate workout decision when unexpected discomfort or physical fatigue interrupts their exercise, while minimizing cognitive load, interaction complexity and interruption?</p></div>
+</section>
+
+<section class="sec bg-t" id="opportunity">
+  <div class="wrap"><span class="n">03 · Design opportunity</span><h2 class="rv">Meet the moment instead of the menu.</h2>
+    <p class="lead">Conventional apps leave the user to notice a problem and rebuild the plan themselves. PIVOT steps in at the moment, explains why, and offers a single decision.</p>
+    <div class="cmp rv">
+      <div><h3>Conventional approach</h3><span class="tagc">Conceptual, not measured</span>
+        <ol class="steps"><li>Notice something feels off</li><li>Stop and unlock the phone</li><li>Find the workout plan</li><li>Look for an alternative</li><li>Edit and restart</li></ol></div>
+      <div><h3>PIVOT approach</h3><span class="tagc">Steps in the prototype</span>
+        <ol class="steps"><li>Check-in appears with its reason</li><li>See options → Adjust workout</li><li>Confirm the change</li><li class="dim">Back to training</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec bg-b" id="journey">
+  <div class="wrap"><span class="n">04 · The interaction journey</span><h2 class="rv">One flow, three exits.</h2>
+    <p class="lead">Select any step to see that exact screen from the prototype. The branches below the decision are the real paths in the build.</p>
+    <div class="stage" id="st-journey"><div class="snav"></div><div class="vp"></div><div class="scopy" aria-live="polite"></div></div></div>
+</section>
+
+<section class="sec bg-c" id="interaction">
+  <div class="wrap two"><div id="id-phone" style="display:flex;justify-content:center"></div>
+    <div class="rv"><span class="n">05 · Interaction design</span><h2>Fewer choices, clearer hierarchy.</h2>
+      <p class="lead">Action size signals priority. The more the interface wants you to choose it, the bigger it is.</p>
+      <div class="bars" aria-label="Minimum button heights on the decision screen">
+        <div class="bar"><span>Adjust workout</span><i style="--h:104px">104 px</i></div>
+        <div class="bar"><span>Continue cautiously</span><i style="--h:88px;opacity:.85">88 px</i></div>
+        <div class="bar"><span>Stop route</span><i style="--h:56px;opacity:.7">56 px</i></div></div>
+      <ul class="plist">
+        <li><b>Clear choices</b>Two primary actions, one separate safety route.</li>
+        <li><b>Large touch targets</b>Controls are at least 44 px; the main actions are much larger.</li>
+        <li><b>Contextual explanation</b>The reason is on the check-in screen, in one short paragraph.</li>
+        <li><b>Minimal interaction</b>Adjusting takes three taps: See options, Adjust workout, confirm.</li>
+        <li><b>User autonomy</b>Dismiss, keep the original, or continue cautiously at any point.</li>
+        <li><b>Pause and stop</b>Pause is always visible; ending asks for one confirmation.</li>
+      </ul></div></div>
+</section>
+
+<section class="sec bg-w" id="screens">
+  <div class="wrap"><span class="n">06 · Screen by screen</span><h2 class="rv">Every state, live.</h2>
+    <p class="lead">These are the real prototype screens running inside the mockup. Use the list, the arrows or the arrow keys, and tap inside the phone to try it.</p>
+    <div class="stage" id="st-gallery"><div class="snav"></div><div class="vp"></div><div class="scopy" aria-live="polite"></div></div></div>
+</section>
+
+<section class="sec bg-b" id="moment">
+  <div class="wrap"><span class="n">07 · The pivot moment</span><h2 class="rv">From effort to a decision in two screens.</h2>
+    <p class="lead">The central interaction, told as four questions.</p>
+    <div class="stage" id="st-moment"><div class="snav"></div><div class="vp"></div><div class="scopy" aria-live="polite"></div></div></div>
+</section>
+
+<section class="sec bg-t" id="prototype">
+  <div class="wrap"><span class="n">08 · Prototype demonstration</span><h2 class="rv">Try it yourself.</h2>
+    <div class="demo"><div id="demo-phone"></div>
+      <div class="rv"><p class="lead" style="margin-top:0">Fully clickable. Tap “Simulate signal” on the workout screen, or “Something feels off”, and follow the flow.</p>
+        <div class="row"><a class="cta dark" href="prototype/index.html">Try the interactive prototype</a></div>
+        <p class="note">Heart rate, set data and the signal are illustrative and simulated. Nothing is read from a real device.</p></div></div></div>
+</section>
+
+<section class="sec bg-c" id="decisions">
+  <div class="wrap"><span class="n">09 · Design decisions</span><h2 class="rv">Why it works this way.</h2>
+    <p class="note" style="margin-top:20px">These are design rationales behind the prototype. They have not been tested with users.</p>
+    <div class="grid2">
+      <div class="rv"><h3>The intervention is contextual</h3><p>It appears at the moment of the signal, with its reason, rather than waiting for the user to hunt through a plan.</p></div>
+      <div class="rv"><h3>Few primary actions</h3><p>Two choices keep the decision quick. Everything else is secondary or hidden until needed.</p></div>
+      <div class="rv"><h3>Large touch targets</h3><p>Tired, sweaty hands need forgiving targets, so the main actions fill the width and are tall.</p></div>
+      <div class="rv"><h3>The user keeps control</h3><p>Adjusting is a suggestion with a visible before/after. Keep original, resume and continue cautiously are always available.</p></div>
+      <div class="rv"><h3>No diagnosis</h3><p>The copy says what the data shows and that PIVOT cannot tell the cause. Severe symptoms route to stopping and medical help.</p></div>
+      <div class="rv"><h3>Clarity over information</h3><p>One reason, two options, short labels. Detail like the full before/after only appears once the user chooses to adjust.</p></div>
+    </div></div>
+</section>
+
+<section class="sec bg-w" id="access">
+  <div class="wrap"><span class="n">10 · Accessibility and safety</span><h2 class="rv">What is built, and what is not.</h2>
+    <div class="grid2">
+      <div class="rv"><h3>Implemented in the prototype</h3><ul class="lst yes">
+        <li>Safety screens use an inverted surface, an icon and a heavy border, not colour alone</li>
+        <li>Controls are at least 44 px; main actions are 56 to 104 px</li>
+        <li>Non-diagnostic wording and a stop route for severe symptoms</li>
+        <li>Alert dialogs have roles; focus moves to each screen’s heading and changes are announced to screen readers</li>
+        <li>Esc goes back or resumes; the pause dialog locks the screen behind it</li>
+        <li>Reduced-motion preference is respected; vibration on the check-in where supported</li></ul></div>
+      <div class="rv"><h3>Not implemented or not verified</h3><ul class="lst no">
+        <li>Formal contrast audit of every text and background pair</li>
+        <li>Testing with screen readers on real devices, or with assistive-technology users</li>
+        <li>Adjustable text size, high-contrast mode, voice or audio control</li>
+        <li>Any medical validation of the wording</li></ul></div>
+    </div></div>
+</section>
+
+<section class="sec bg-b" id="limits">
+  <div class="wrap"><span class="n">11 · Limitations and future scope</span><h2 class="rv">Honest edges.</h2>
+    <div class="grid2">
+      <div class="rv"><h3>What the prototype is</h3><ul class="lst yes">
+        <li>A browser-based interaction concept with simulated signals and illustrative data</li>
+        <li>One sample workout (back squat) and two adjustment options</li>
+        <li>Not a medical or diagnostic tool, and not connected to any wearable</li>
+        <li>Not tested with users; no research findings are claimed</li></ul></div>
+      <div class="rv"><h3>Proposed future scope</h3><ul class="lst no">
+        <li>Real wearable integration</li>
+        <li>Personal workout adaptation</li>
+        <li>Better contextual understanding of the signal</li>
+        <li>Adaptive accessibility settings</li>
+        <li>More advanced workout modification logic</li>
+        <li>Long-term interaction evaluation with real users</li></ul></div>
+    </div></div>
+</section>
+
+<section class="sec bg-t" id="reflection">
+  <div class="wrap two"><div class="rv"><span class="n">12 · Reflection</span><h2>Less to do, at the right time.</h2></div>
+    <div class="rv"><p class="lead" style="margin-top:0">The most interesting problem here was not what to add, but what to take away. At a stressful, physical moment, the best interface asks for the least: one reason, one decision, one tap.</p>
+      <p class="lead">Working on a concept where the goal is reducing effort pushed me to treat every word, size and step as a cost.</p></div></div>
+</section>
+
+<section class="sec final bg-w" id="final">
+  <div class="wrap rv"><h2>Experience PIVOT</h2>
+    <div class="row"><a class="cta" href="prototype/index.html">Experience PIVOT</a><a class="cta ghost" href="../index.html">Back to portfolio</a></div></div>
+</section>
+</main>
+<footer><div class="wrap">PIVOT is a concept prototype. All data is illustrative. No user research or testing is claimed.</div></footer>
+<script src="js/main.js"></script>
+</body>
+</html>

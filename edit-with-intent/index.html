@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Edit With Intent · Case study</title>
+<meta name="description" content="Case study: Edit With Intent, a video-editing interface prototype exploring Clip Look, Timeline and Export.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head><body>
+<header class="top"><a class="brand" href="#top">Edit With Intent</a><div class="acts"><a class="btn ghost" href="../index.html">← Back to Portfolio</a><a class="btn pri" data-proto href="#">Open Interactive Prototype ↗</a><button class="btn menu" id="menu" aria-label="Sections">☰</button></div></header>
+<div class="layout"><nav class="side" id="side" aria-label="Sections"></nav><main id="top">
+
+<section class="hero"><div><div class="eyebrow">Interaction design · digital media · working prototype</div><h1>Edit With Intent</h1>
+<p class="lead">A video-editing interface that explains itself: from how a clip looks, to how clips are sequenced, to what you will actually get when you export.</p>
+<div class="chips"><span class="chip">Clip Look</span><span class="chip">Timeline</span><span class="chip">Export</span></div>
+<a class="btn pri lg" data-proto href="#">Open Interactive Prototype ↗</a> <a class="btn lg" href="#sec-1">Read the case study ↓</a></div>
+<div class="float" aria-hidden="true"><img class="a" src="assets/s1-effects-applied.jpg" alt=""><img class="b" src="assets/s2-timeline-drag.jpg" alt=""><img class="c" src="assets/s3-export-warnings.jpg" alt=""></div></section>
+
+<section class="sec reveal" id="sec-1" data-n="01" data-t="Introduction"><div class="n">01 · Introduction</div><h2>What it is</h2>
+<p class="lede">Edit With Intent is a working browser prototype of a video editor. It focuses on three moments: <b>Clip Look</b> (effects and color), <b>Timeline</b> (arranging clips) and <b>Export</b> (settings you can understand before you commit).</p>
+<div class="g3"><div class="card"><div class="k">Screen 1</div><h3>Clip Look</h3><p>Preview one clip, compare before and after, adjust effects and color with precise controls.</p></div><div class="card"><div class="k">Screen 2</div><h3>Timeline</h3><p>Select, drag, insert or overwrite clips on linked video and audio lanes.</p></div><div class="card"><div class="k">Screen 3</div><h3>Export</h3><p>Choose format, size, frame rate, quality and codec, with estimates and a pre-export check.</p></div></div>
+<p class="muted small" style="margin-top:14px">It is an interactive mockup with real interface logic. It does not encode video. See <a href="#sec-17">Limitations</a>.</p></section>
+
+<section class="sec reveal" id="sec-2" data-n="02" data-t="Problem and opportunity"><div class="n">02 · Problem and opportunity</div><h2>Surprises in editing</h2>
+<p class="lede">The desk research I gathered on a popular desktop editor points to one theme: frustration comes less from missing tools than from <b>surprises</b>.</p>
+<div class="g3"><div class="card"><div class="k">Surprise 1</div><p>Finding out about a paid feature only when you press Export.</p></div><div class="card"><div class="k">Surprise 2</div><p>A preview that lags or does not match the final result.</p></div><div class="card"><div class="k">Surprise 3</div><p>Small controls, quiet feedback and unclear undo make people nervous to experiment.</p></div></div>
+<div class="card dark" style="margin-top:18px"><div class="k">Opportunity (a hypothesis, not a result)</div><p style="margin:0;font-size:20px">An editor that tells you what will happen <i>before</i> you commit might feel calmer and more trustworthy. This prototype explores that idea.</p></div></section>
+
+<section class="sec reveal" id="sec-3" data-n="03" data-t="Context"><div class="n">03 · Context</div><h2>What I had to work from</h2>
+<div class="g2"><div class="card"><span class="tag weak">Secondhand desk research</span><h3>CapCut on PC: UI and UX research</h3><p>A plain-language review dated November 2026 drawing on Trustpilot, Sikayetvar, Reddit quotes reported in articles, a university design critique of the Mac app, and CapCut’s help pages.</p></div>
+<div class="card"><span class="tag weak">Research directions</span><h3>UX research pointers</h3><p>A list of questions to investigate for editing tools (learning curve, trust when software edits for you, feedback loops). These are directions, not findings.</p></div>
+<div class="card"><span class="tag real">Observed during prototyping</span><h3>Tester reactions</h3><p>One tester thought the timeline and the effects screen were the same thing, because both showed the same video. Users also struggled to select and drag clips reliably.</p></div>
+<div class="card"><span class="tag real">Design brief</span><h3>Early design frames</h3><p>Four early frames (workspace, timeline rearrangement, export window, effects and color panel) set the three-screen structure.</p></div></div></section>
+
+<section class="sec reveal" id="sec-4" data-n="04" data-t="Research"><div class="n">04 · Research</div><h2>Evidence, and how strong it is</h2>
+<p class="lede">Everything below comes from the desk research document. It is paraphrased, not quoted.</p>
+<table><tr><th>Problem reported</th><th>What was reported</th><th>Where it points</th></tr>
+<tr><td>Paid feature found at export</td><td>Users described building a whole project and being blocked at export, with hidden paid items taking a long time to remove.</td><td>Show consequences before export</td></tr>
+<tr><td>Lag and out-of-sync audio</td><td>Stuttering preview and audio drift; the vendor’s own help page admits transitions can lag in preview but export smoothly.</td><td>Keep preview and result honest</td></tr>
+<tr><td>Feels like a phone app</td><td>No saved custom layouts; limited tools for serious work (one source is a competitor).</td><td>Desktop-first layout</td></tr>
+<tr><td>Important things easy to miss</td><td>A university critique found quiet first-step hints, transitions shown as a thin bar, and undo with no history list.</td><td>Labelled feedback, visible history</td></tr>
+<tr><td>Layout changes after updates</td><td>The vendor has a help article about moved features, suggesting many people are confused when buttons move.</td><td>Not testable in a prototype</td></tr></table>
+<h3 style="margin-top:22px">Limits of this evidence</h3>
+<ul class="clean"><li>Review sites lean negative, and several sources are competitors.</li><li>The design critique reviewed the Mac app, not PC.</li><li>Reddit quotes were read inside articles, not in the original threads.</li><li>The product changes often, so some problems may be fixed. I treat each point as a <b>lead to test</b>, not proof.</li></ul></section>
+
+<section class="sec reveal" id="sec-5" data-n="05" data-t="Design objective"><div class="n">05 · Design objective</div><h2>One sentence</h2>
+<div class="card dark"><p style="margin:0;font-size:24px;line-height:1.35">Make editing settings <b>understandable and predictable</b> before the person commits to them.</p></div>
+<p class="muted" style="margin-top:14px">Applied to three places: how a clip will look, where a clip will land, and what an export will produce.</p></section>
+
+<section class="sec reveal" id="sec-6" data-n="06" data-t="Design principles"><div class="n">06 · Design principles</div><h2>How I decided</h2>
+<div class="g3"><div class="card"><div class="k">1</div><h3>No surprises</h3><p>State the consequence before the action: landing lines, shifted-clip badges, export check.</p></div><div class="card"><div class="k">2</div><h3>Looks and sequence are different jobs</h3><p>Clip Look and Timeline are separate screens with different layouts.</p></div><div class="card"><div class="k">3</div><h3>Precision over decoration</h3><p>Every slider has a type-in value. Controls are not decorative.</p></div><div class="card"><div class="k">4</div><h3>Honest estimates</h3><p>Anything calculated says it is an estimate and says how.</p></div><div class="card"><div class="k">5</div><h3>Everything is reversible</h3><p>One undo history across all screens, with labelled steps.</p></div><div class="card"><div class="k">6</div><h3>Same on touch and mouse</h3><p>Drop mode is a button, not just an Alt-key trick.</p></div></div></section>
+
+<section class="sec reveal" id="sec-7" data-n="07" data-t="User workflow"><div class="n">07 · User workflow</div><h2>The path through the tool</h2>
+<div class="flow"><div class="node"><b>Setup</b><small>What is this video for? Sets export preset.</small></div><div class="node"><b>Add clips</b><small>First clip opens in the preview; the rest go on the timeline.</small></div><div class="node hi"><b>Clip Look</b><small>Compare, adjust effects and color.</small></div><div class="node hi"><b>Timeline</b><small>Select, drag, insert or overwrite, split.</small></div><div class="node hi"><b>Export check</b><small>Warnings and suggestions in plain language.</small></div><div class="node"><b>Export</b><small>Progress, cancel, finish.</small></div></div>
+<div class="card"><div class="k">Loops</div><p style="margin:0">Timeline → “Edit look” jumps to Clip Look for the selected clip. Clip Look → “Add to timeline” moves a preview clip into the sequence. Undo and the history list work on every step.</p></div></section>
+
+<section class="sec reveal" id="sec-8" data-n="08" data-t="Interface architecture"><div class="n">08 · Interface architecture</div><h2>Three screens, one state</h2>
+<div class="arch"><div class="card"><div class="k">Screen 1</div><h3>Clip Look</h3><p>Preview, effects, color, wheel. Edits one clip at a time, chosen from a menu.</p></div><div class="card"><div class="k">Screen 2</div><h3>Timeline</h3><p>Ruler, V1 and A1 lanes, playhead, selection bar, edit history.</p></div><div class="card"><div class="k">Screen 3</div><h3>Export</h3><p>Output preview, quality comparison, settings, pre-export note.</p></div></div>
+<div class="state"><b>Shared model.</b> One state object holds <code>clips</code> (id, name, start, length, media), <code>fx</code> (effects and color per clip), and the optional preview-only clip. One history stores snapshots of it. Export reads the timeline, so moving a clip changes the export length and estimate.</div></section>
+
+<section class="sec reveal" id="sec-9" data-n="09" data-t="Clip Look"><div class="n">09 · Clip Look</div><h2>Judge a clip before placing it</h2>
+<p class="lede">Drag the handle to compare the same frame without and with effects.</p>
+<div class="ba reveal"><img src="assets/stage-before.jpg" alt="Frame before effects"><div class="top-img"><img src="assets/stage-after.jpg" alt="Frame after effects"></div><div class="bar"></div><span style="left:12px">Before</span><span style="right:12px">After</span><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div>
+<p class="small muted" style="margin-top:8px">Footage is sample footage. After: Lumetri on (exposure +0.6 EV, contrast +20, saturation +30, 5200 K), film grain, vignette 80, sharpen.</p>
+<figure class="fig reveal" data-pins="s1"><div class="shot"><img src="assets/s1-clip-look.jpg" alt="Clip Look screen" data-zoom></div><figcaption>Clip Look screen with annotations. Hover a number or a note.</figcaption><ul class="legend"></ul></figure>
+<div class="g2"><div class="card"><h3>Effects and how each is drawn</h3><table><tr><th>Effect</th><th>Simulated by</th></tr><tr><td>Lumetri Color</td><td>CSS brightness, contrast, saturate plus color overlays</td></tr><tr><td>Gaussian Blur</td><td>CSS blur</td></tr><tr><td>Film Grain</td><td>Animated noise overlay, blend mode overlay</td></tr><tr><td>Sharpen</td><td>SVG edge-sharpening (convolution) filter</td></tr><tr><td>Vignette</td><td>Radial gradient darkening the edges</td></tr><tr><td>Glow</td><td>Approximation using brightness and saturation</td></tr></table></div>
+<div class="card"><h3>Color adjustments</h3><ul class="clean"><li>Exposure −3 to +3 EV</li><li>Contrast and saturation −100 to +100</li><li>Temperature 2000–10000 K (warm to cool). A look, not true white balance.</li><li>Color wheel, palette swatches, hex entry, tint strength</li></ul><h3>Effect controls</h3><ul class="clean"><li>Slider plus type-in value for every number</li><li>On/off switch, remove, “Bypass all”</li><li>Color controls lock when Lumetri is off</li><li>Video pauses while you adjust (optional)</li></ul></div></div>
+<h3 style="margin-top:22px">Effects stay inside the picture</h3><div class="g2"><div class="shot"><img src="assets/vertical-bounds.jpg" alt="Vertical image with vignette and desaturation; black bars untouched" data-zoom></div><div><p>Vertical or narrow media does not fill the preview. Effects are clipped to the real picture area, so the black bars are never tinted, darkened or blurred.</p><p class="small muted">Test image: a vertical sample image, saturation −60 and vignette applied.</p></div></div></section>
+
+<section class="sec reveal" id="sec-10" data-n="10" data-t="Timeline"><div class="n">10 · Timeline</div><h2>Moving clips with confidence</h2>
+<p class="lede">The reported trouble was selecting and dragging clips. The timeline was rebuilt around that.</p>
+<div class="card" data-tabs><div class="tabs"><button class="on" data-src="assets/s2-timeline.jpg" data-cap="1 · Select: the clip gets a bold outline and the bar shows its details.">1 Select</button><button data-src="assets/s2-timeline-drag.jpg" data-cap="2 · Drag: original place is dashed, a yellow line shows the landing spot, amber badges show clips that will slide.">2 Drag</button><button data-src="assets/s2-timeline-dropped.jpg" data-cap="3 · Drop: the order changes, a labelled history entry is added, Undo is one tap away.">3 Drop</button></div><div class="shot"><img src="assets/s2-timeline.jpg" alt="Timeline state" data-zoom></div><p class="cap small muted" style="margin-top:10px">1 · Select: the clip gets a bold outline and the bar shows its details.</p></div>
+<figure class="fig reveal" data-pins="s2"><div class="shot"><img src="assets/s2-timeline-drag.jpg" alt="Timeline mid-drag" data-zoom></div><figcaption>Mid-drag, annotated.</figcaption><ul class="legend"></ul></figure>
+<div class="g2"><div class="card"><h3>Implemented interactions</h3><ul class="clean"><li>Sequence of clips on a V1 video lane with a linked A1 audio lane</li><li>Select by click or tap; whole clip is the drag handle</li><li>Drag threshold of 5 px separates select from move</li><li>Move earlier or later with buttons or ← →; Delete removes</li><li>Split at the red playhead (S)</li><li>Esc cancels a drag; undo, redo, history list</li><li>Timeline scale fits the screen width</li></ul></div>
+<div class="card"><h3>Insert and Overwrite</h3><p><b>Insert.</b> The clip drops between two clips. Later clips slide right. Nothing is deleted. Amber badges show who slides before you let go.</p><p><b>Overwrite.</b> The clip lands where you drop it and covers what is under it. Nothing slides. Red badges show how much is covered. Covered clips are trimmed or split.</p><p class="small muted">Audio is a visual linked lane only; there is no audio playback.</p></div></div></section>
+
+<section class="sec reveal" id="sec-11" data-n="11" data-t="Export"><div class="n">11 · Export</div><h2>Know what you will get</h2>
+<figure class="fig reveal" data-pins="s3"><div class="shot"><img src="assets/s3-export-warnings.jpg" alt="Export screen with 4K, MOV and ProRes selected showing suggestions" data-zoom></div><figcaption>Export screen with 4K, MOV and ProRes chosen, so the note shows suggestions.</figcaption><ul class="legend"></ul></figure>
+<table><tr><th>Setting</th><th>Logic</th></tr>
+<tr><td>Purpose preset</td><td>YouTube 16:9, Reels/TikTok/Shorts 9:16, Instagram feed 4:5, or match footage. Sets aspect ratio, size and frame rate.</td></tr>
+<tr><td>Format</td><td>MP4, MOV, WebM. Only codecs valid for the format are offered.</td></tr>
+<tr><td>Resolution</td><td>720p to 4K, from the short side and the chosen aspect ratio. Warns if it upscales the footage.</td></tr>
+<tr><td>Frame rate</td><td>Source rate detected where the browser allows it, otherwise assumed 24. Warns if repeating or dropping frames.</td></tr>
+<tr><td>Quality</td><td>Standard, High or a custom bitrate in Mbps.</td></tr>
+<tr><td>Codec</td><td>H.264, H.265, AV1, VP9, ProRes 422, APV, each with a one-line compatibility note.</td></tr>
+<tr><td>Estimate</td><td>File size = (video bitrate + 0.19 Mbps audio) × length ÷ 8, scaled by pixel count and frame rate. Time is a simple model. <b>Both are estimates, not measured.</b></td></tr>
+<tr><td>Quality comparison</td><td>A frame of the clip is compressed (JPEG) to match the bitrate and shown zoomed beside the source.</td></tr></table>
+<div class="card" style="margin-top:18px"><div class="k">Assumptions</div>Baselines of 8 Mbps (Standard) and 16 Mbps (High) for H.264 1080p 24 fps, and the ProRes and APV rates, are my assumptions. APV size is a rough guess.</div></section>
+
+<section class="sec reveal" id="sec-12" data-n="12" data-t="Wireframes"><div class="n">12 · Wireframes and exploration</div><h2>Structure first</h2>
+<p class="muted">Lo-fi layout diagrams redrawn from the final structure.</p>
+<div class="g3"><div><div class="wire" style="grid-template-columns:1.5fr 1fr;grid-template-rows:auto 1fr 1fr"><div class="dk" style="grid-column:1/3">Bar · undo · redo</div><div class="big" style="grid-row:2/4">Preview<br>Before | After</div><div>Effects</div><div>Color + wheel</div></div><p class="small" style="margin-top:8px"><b>Clip Look.</b> Preview first, controls beside it.</p></div>
+<div><div class="wire" style="grid-template-rows:auto auto 1fr auto"><div class="dk">Bar · undo · redo</div><div>Selection bar</div><div class="big">Ruler · V1 · A1 · playhead</div><div>Edit history</div></div><p class="small" style="margin-top:8px"><b>Timeline.</b> A dark, tool-like panel.</p></div>
+<div><div class="wire" style="grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr 1fr"><div class="dk" style="grid-column:1/3">Bar</div><div class="big">Output preview</div><div>Settings</div><div>Quality compare</div><div>Before you export · Export</div></div><p class="small" style="margin-top:8px"><b>Export.</b> Settings and consequences together.</p></div></div></section>
+
+<section class="sec reveal" id="sec-13" data-n="13" data-t="Key decisions"><div class="n">13 · Key decisions</div><h2>What I chose, and why</h2>
+<table><tr><th>Decision</th><th>Reason</th><th>Basis</th></tr>
+<tr><td>Separate Clip Look and Timeline screens</td><td>A tester took them for the same thing because both showed the same video.</td><td><span class="tag real">Observed</span></td></tr>
+<tr><td>Whole clip is the drag handle, with a drag threshold</td><td>Users struggled to select and drag clips.</td><td><span class="tag real">Observed</span></td></tr>
+<tr><td>Export note and settings shown before export</td><td>The research reports surprises discovered at export.</td><td><span class="tag weak">Desk research</span></td></tr>
+<tr><td>Labelled history list</td><td>The critique found undo gave no hint of what it would undo.</td><td><span class="tag weak">Desk research</span></td></tr>
+<tr><td>Type-in values beside sliders</td><td>Editing needs precision, not only dragging.</td><td><span class="tag">Design judgement</span></td></tr>
+<tr><td>First imported clip opens in the preview, not the timeline</td><td>Lets you inspect a clip before committing it to the sequence.</td><td><span class="tag">Design judgement</span></td></tr>
+<tr><td>Quality comparison uses a real frame</td><td>Generic low/high cards told the viewer nothing about their footage.</td><td><span class="tag">Design judgement</span></td></tr>
+<tr><td>Removed effect reordering and the Drop-mode explainer</td><td>Simplify; replaced with tooltips.</td><td><span class="tag">Design judgement</span></td></tr></table></section>
+
+<section class="sec reveal" id="sec-14" data-n="14" data-t="Final screens"><div class="n">14 · Final screens and interactions</div><h2>The prototype</h2>
+<div class="g2 gal"><div class="shot"><img src="assets/s1-effects-applied.jpg" alt="Clip Look with effects applied" data-zoom></div><div class="shot"><img src="assets/s3-export.jpg" alt="Export screen default" data-zoom></div><div class="shot"><img src="assets/color-panel.jpg" alt="Color panel" data-zoom></div><div class="shot"><img src="assets/mobile-timeline.png" alt="Timeline on a phone" data-zoom></div></div>
+<p class="small muted" style="margin-top:8px">Screenshots from the prototype. Click to enlarge. Bottom right: the timeline on a phone-sized screen.</p>
+<h3 style="margin-top:26px">Try it live</h3><iframe class="live" id="live" title="Edit With Intent prototype" loading="lazy"></iframe><p style="margin-top:14px"><a class="btn pri lg" data-proto href="#">Open Interactive Prototype ↗</a></p></section>
+
+<section class="sec reveal" id="sec-15" data-n="15" data-t="Testing and feedback"><div class="n">15 · User testing and feedback</div><h2>What I actually know</h2>
+<div class="g2"><div class="card"><span class="tag real">Genuine feedback</span><ul class="clean"><li>A tester believed the timeline and the effects screen were the same, because both showed the same video.</li><li>Users had trouble selecting and dragging clips.</li></ul></div><div class="card"><span class="tag weak">Prepared, results not recorded</span><p>A five-person task test was written: choose a purpose and add a clip, reorder clips twice, adjust a look, undo via history, export. Think-aloud, with time, undo count and errors recorded.</p></div></div></section>
+
+<section class="sec reveal" id="sec-16" data-n="16" data-t="Iterations"><div class="n">16 · Iterations and improvements</div><h2>How it changed</h2>
+<div class="tl"><div class="it"><h3>1 · Three screens from early frames</h3><p>Effects and color, timeline rearrangement, export window. Frames disagreed on numbers.</p></div>
+<div class="it"><h3>2 · One consistent model</h3><p>One 1:00 sequence, computed resolution ratios, a narrower frame-rate list with 25 and 50 as advanced.</p></div>
+<div class="it"><h3>3 · Real media, playhead, insert and overwrite</h3><p>Clips from the gallery with real thumbnails; Clip Look and Timeline made visibly different.</p></div>
+<div class="it"><h3>4 · Precision and color</h3><p>Type-in values, Kelvin temperature, color wheel and palette, stronger color ranges, tooltips.</p></div>
+<div class="it"><h3>5 · Pre-export clarity</h3><p>Purpose presets, history list, the “Before you export” note, real-frame quality comparison, more codecs.</p></div>
+<div class="it"><h3>6 · Fixes and polish</h3><p>Preview-first import, effects clipped to the picture, working vignette, sharpen and grain, video sync fixes, history “Read more”, a new type system, split.</p></div></div></section>
+
+<section class="sec reveal" id="sec-17" data-n="17" data-t="Limitations"><div class="n">17 · Limitations</div><h2>What it simulates</h2>
+<div class="g2"><div class="card"><h3>Does not actually</h3><ul class="clean"><li>Encode or write a video file; export is a simulated progress bar</li><li>Apply effects to exported video; effects are browser approximations for preview</li><li>Trim media or play audio; the audio lane is visual only</li><li>Measure file size or export time; both are modelled estimates</li><li>Guarantee your browser plays every format (MOV, HEVC and MKV vary)</li></ul></div>
+<div class="card"><h3>Also true</h3><ul class="clean"><li>The starting sample clips share one sample image; clips you add use their own media</li><li>Split cuts the clip on the timeline only</li><li>Not validated with a measured number of users</li></ul></div></div></section>
+
+<section class="sec reveal" id="sec-18" data-n="18" data-t="Reflection"><div class="n">18 · Reflection and future scope</div><h2>What next</h2>
+<div class="g2"><div class="card"><h3>Reflection</h3><p>The strongest part is the logic: one history, per-clip effects and an export check that reacts to the timeline. The weakest is evidence: the research is secondhand and testing is thin. The next step is more testing, not more features.</p></div>
+<div class="card"><h3>Future scope</h3><ul class="clean"><li>Trim handles and in/out points</li><li>Audio waveform and playback</li><li>Real encoding in the browser (to be investigated)</li><li>Saved workspace layouts, a gap the research reports</li><li>Run the five-person test and record results</li><li>Accessibility review</li></ul></div></div>
+<p style="margin-top:22px"><a class="btn pri lg" data-proto href="#">Open Interactive Prototype ↗</a> <a class="btn lg" data-portfolio href="../index.html">← Back to Portfolio</a></p></section>
+</main></div>
+<div class="lb" id="lb"><img alt=""></div><script src="js/main.js"></script></body></html>

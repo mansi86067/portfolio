@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Select stops — prototype</title>
+<style>
+:root{--or:#F45100;--bg:#121212;--sf:#1D1D22;--tx:#fff;--mu:#B8B8B8;--ln:#33333b;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0a0a0a;color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:430px;height:100%;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;position:relative}
+header{background:var(--or);padding:max(12px,env(safe-area-inset-top)) 0 0}
+.bar{display:flex;align-items:center;gap:12px;padding:8px 16px 12px;font-size:20px;font-weight:600;min-height:52px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.back{font-size:24px;width:32px;height:32px;line-height:1}
+.tabs{display:flex}
+.tab{flex:1;padding:12px 0;font-size:15px;font-weight:600;color:rgba(255,255,255,.6);border-bottom:3px solid transparent}
+.tab.on{color:#fff;border-color:#fff}.tab.done{color:#fff}
+.tab:disabled{cursor:default}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+.top{padding:16px 16px 8px}
+input{width:100%;padding:14px 16px;border-radius:10px;border:1px solid #777;background:transparent;color:#fff;font:inherit;font-size:16px}
+input:focus{outline:2px solid var(--or);border-color:var(--or)}
+.meta{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--mu)}
+.note{background:#1a1a1f;border-left:3px solid var(--or);padding:8px 12px;margin:4px 16px 0;font-size:13px;color:var(--mu);border-radius:0 8px 8px 0}
+#list{flex:1;overflow-y:auto;padding:8px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.card{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:var(--sf);border:2px solid transparent;border-radius:10px;padding:12px 14px}
+.card:hover{border-color:#44444d}
+.card.sel{border-color:var(--or);background:#2a1d17}
+.time{min-width:84px;text-align:center;background:#0f0f12;border-radius:8px;padding:8px 6px}
+.card.sel .time{background:var(--or)}
+.time b{display:block;font-size:19px;font-variant-numeric:tabular-nums;line-height:1.1}
+.time small{font-size:10px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.card.sel .time small{color:#fff}
+.info{flex:1;min-width:0}
+.nm{font-size:16px;font-weight:600;line-height:1.25}
+.cd{font-size:12px;color:var(--mu);margin-top:3px}
+.chk{width:22px;height:22px;border-radius:50%;border:2px solid #555;flex:none;display:grid;place-items:center;font-size:13px}
+.card.sel .chk{background:var(--or);border-color:var(--or)}
+.day{display:inline-block;font-size:10px;background:#3a2a20;color:#ffb28f;border-radius:4px;padding:1px 5px;margin-top:3px}
+.empty{color:var(--mu);text-align:center;padding:40px 0}
+footer{padding:12px 16px max(16px,env(safe-area-inset-bottom));border-top:1px solid var(--ln);background:var(--bg)}
+.sum{font-size:13px;color:var(--mu);margin-bottom:10px;min-height:18px}
+.sum b{color:#fff}
+.cta{width:100%;padding:15px;border-radius:10px;background:var(--or);font-weight:700;font-size:16px}
+.cta:disabled{background:#2c2c32;color:#777;cursor:not-allowed}
+.scroll{flex:1;overflow-y:auto;padding:16px}
+.jc{background:var(--sf);border-radius:12px;padding:16px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.lab{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.edit{color:var(--or);font-weight:600;font-size:14px;padding:4px 0}
+.dur{display:flex;gap:8px;align-items:center;margin:14px 0;color:var(--mu);font-size:13px}
+.dur:before,.dur:after{content:"";flex:1;height:1px;background:var(--ln)}
+.tl{position:relative;padding-left:4px}
+.st{display:flex;gap:14px;position:relative;padding-bottom:16px}
+.st:not(:last-child):before{content:"";position:absolute;left:7px;top:16px;bottom:-2px;width:2px;background:#444}
+.dot{width:16px;height:16px;border-radius:50%;background:#444;flex:none;margin-top:2px;z-index:1}
+.st.end .dot{background:var(--or);box-shadow:0 0 0 4px #4a2412}
+.st .t{margin-left:auto;font-variant-numeric:tabular-nums;font-size:14px;color:var(--mu);white-space:nowrap}
+.st.end .t,.st.end .n{color:#fff;font-weight:700}
+.n{font-size:14px;color:#cfcfcf}
+.tag{font-size:11px;color:var(--mu)}
+.disc{font-size:12px;color:var(--mu);text-align:center;padding:4px 8px 12px}
+.ok{text-align:center;padding:48px 24px}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--or);display:grid;place-items:center;font-size:32px;margin:0 auto 16px}
+.ghost{width:100%;padding:14px;border-radius:10px;border:1px solid #555;margin-top:10px;font-weight:600}
+</style></head><body>
+    <a href="../index.html" style="position:fixed;top:8px;left:15px;z-index:99999;background:#121212;color:#E8D8C4;padding:12px 18px;border-radius:8px;text-decoration:none;font-family:sans-serif;font-weight:bold;">
+← Back to Case Study
+</a>
+<div id="app">
+<header><div class="bar"><button class="back" id="back" aria-label="Back">←</button><span id="title">Select stops</span></div>
+<div class="tabs"><button class="tab" id="t1">1. Boarding</button><button class="tab" id="t2">2. Alighting</button></div></header>
+<main id="main"></main>
+</div>
+<script>
+const R=[
+["Borivali Nancy Colony","BVINC","23:00","b"],["Borivali Sukurwadi","BVISWD","23:01","b"],
+["Samatanagar Kandivali East","SAMKE","23:08","b"],["Pushpa Park Malad","PUSM","23:08","b"],
+["Pathanwadi","PTHI","23:10","b"],["Goregaon East Police Station","GRNPS","23:18","b"],
+["S.R.P. Colony Jogeshwari","SRPCJ","23:19","b"],["Jogeshwari East","JSHVE","23:20","b"],
+["Gundawali Andheri East","GDVND","23:22","b"],["Domestic Airport","DMTMUM","23:26","b"],
+["Panvel","","00:15","i"],["Khalapur Toll","","00:50","i"],["Lonavala","","01:20","i"],
+["Wakad Pune","","02:10","i"],["Katraj Pune","","02:45","i"],["Khed Shivapur","","03:10","i"],
+["Shirwal","SRWL","03:50","a"],["Pargaon Khandala","PKNDL","04:05","a"],["Vele","VLEWS","04:20","a"],
+["Surur Fata","SRURFT","04:24","a"],["Kavathe","KAVT","04:25","a"],["Joshi Vihir Wathar Fata","JSHVFT","04:33","a"]
+];
+let day=0,prev=-1;
+const S=R.map(([n,c,t,k],i)=>{const[h,m]=t.split(":").map(Number);let x=h*60+m;if(x<prev%1440&&i>0)day++;prev=day*1440+x;
+ return{i,n,c,t,k,abs:day*1440+x,day}});
+const fmt=t=>{let h=Math.floor(t/60)%24,m=t%60,ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+String(m).padStart(2,"0")+" "+ap};
+const f=s=>fmt(s.abs);
+const st={step:1,b:null,a:null,qb:"",qa:"",edit:false,done:false};
+const $=id=>document.getElementById(id);
+const main=$("main");
+const dayTag=s=>s.day>S[st.b??0].day&&st.b!=null?`<span class="day">Next day</span>`:"";
+function go(n){st.step=n;st.done=false;render()}
+$("back").onclick=()=>{if(st.done){st.done=false;st.step=3}else if(st.step==3){st.edit=false;st.step=2}else if(st.step==2)st.step=1;render()};
+$("t1").onclick=()=>go(1);
+$("t2").onclick=()=>{if(st.b!=null)go(2)};
+function chrome(){
+ $("back").style.visibility=(st.step==1&&!st.done)?"hidden":"visible";
+ $("title").textContent=st.done?"Booking":st.step==3?"Journey summary":"Select stops";
+ const t1=$("t1"),t2=$("t2"),s=st.step;
+ t1.className="tab"+(s==1?" on":st.b!=null?" done":"");t1.textContent=(s>1&&st.b!=null?"✓ ":"")+"1. Boarding";
+ t2.className="tab"+(s==2?" on":s==3?" done":"");t2.textContent=(s==3?"✓ ":"")+"2. Alighting";
+ t2.disabled=st.b==null;
+ $("t1").parentElement.style.display=(s==3||st.done)?"none":"flex";
+}
+function cardHTML(s,sel,boarding){
+ const lbl=boarding?"Bus arrives":"You arrive";
+ return `<button class="card${sel?" sel":""}" data-i="${s.i}" aria-pressed="${sel}">
+ <div class="time"><small>${lbl}</small><b>${f(s)}</b></div>
+ <div class="info"><div class="nm">${s.n}</div><div class="cd">Stop code: ${s.c}</div>${boarding?"":dayTag(s)}</div>
+ <div class="chk">${sel?"✓":""}</div></button>`}
+function stopList(){
+ if(st.step==1)return S.filter(s=>s.k=="b");
+ return S.filter(s=>s.k=="a"&&s.i>st.b);
+}
+function pick(step){
+ const q=(step==1?st.qb:st.qa).toLowerCase().trim();
+ return stopList().filter(s=>!q||s.n.toLowerCase().includes(q)||s.c.toLowerCase().includes(q));
+}
+function renderList(){
+ const l=$("list"),y=l.scrollTop,b=st.step==1,sel=b?st.b:st.a,items=pick(st.step);
+ $("count").textContent=items.length+" stop"+(items.length==1?"":"s");
+ l.innerHTML=items.length?items.map(s=>cardHTML(s,s.i===sel,b)).join(""):`<div class="empty">No stops match “${b?st.qb:st.qa}”</div>`;
+ l.scrollTop=y;
+ l.querySelectorAll(".card").forEach(c=>c.onclick=()=>{const i=+c.dataset.i;if(b)st.b=i;else st.a=i;renderList();renderFoot()});
+}
+function renderFoot(){
+ const b=st.step==1,sel=b?st.b:st.a,s=S[sel];
+ $("sum").innerHTML=sel==null?(b?"Select a boarding stop to continue":"Select an alighting stop to continue"):
+  `${b?"Boarding":"Alighting"}: <b>${s.n}</b> · ${f(s)}`;
+ const btn=$("go");btn.disabled=sel==null;
+ btn.textContent=b?(st.edit?"Update boarding stop":"Continue to alighting"):"Show journey summary";
+}
+function renderSelect(){
+ const b=st.step==1;
+ main.innerHTML=`<div class="top"><input id="q" type="search" autocomplete="off" placeholder="Search ${b?"boarding":"alighting"} stop" aria-label="Search ${b?"boarding":"alighting"} stop" value="${(b?st.qb:st.qa).replace(/"/g,"&quot;")}">
+ <div class="meta"><span id="count"></span><span>Scheduled times</span></div></div>
+ <div class="note">${b?"Time shown is when the bus is scheduled to <b>arrive at that stop</b>.":"Time shown is when the bus is scheduled to <b>arrive at that stop</b>, not when it leaves the origin. Only stops after your boarding stop are listed."}</div>
+ <div id="list"></div>
+ <footer><div class="sum" id="sum"></div><button class="cta" id="go"></button></footer>`;
+ $("q").oninput=e=>{if(b)st.qb=e.target.value;else st.qa=e.target.value;renderList()};
+ $("go").onclick=()=>{
+  if(b){if(st.b==null)return;if(st.a!=null&&st.a<=st.b)st.a=null;
+   st.step=(st.edit&&st.a!=null)?3:2;if(st.step==3)st.edit=false}
+  else{if(st.a==null)return;st.edit=false;st.step=3}
+  render()};
+ renderList();renderFoot();
+}
+function dur(a,b){const d=b-a;return Math.floor(d/60)+" h "+String(d%60).padStart(2,"0")+" min"}
+function renderSummary(){
+ const B=S[st.b],A=S[st.a],mid=S.filter(s=>s.i>=st.b&&s.i<=st.a);
+ const dayLbl=s=>s.day>B.day?"next day":"";
+ main.innerHTML=`<div class="scroll">
+ <div class="jc">
+  <div class="row"><div><div class="lab">Boarding · scheduled arrival</div><div class="big">${f(B)}</div><div class="nm">${B.n}</div><div class="cd">Stop code: ${B.c}</div></div><button class="edit" id="eb">Change</button></div>
+  <div class="dur">${dur(B.abs,A.abs)} · ${mid.length-1} stop${mid.length-1==1?"":"s"} after boarding</div>
+  <div class="row"><div><div class="lab">Alighting · scheduled arrival</div><div class="big">${f(A)}</div><div class="nm">${A.n}</div><div class="cd">Stop code: ${A.c}${dayLbl(A)?" · arrives next day":""}</div></div><button class="edit" id="ea">Change</button></div>
+ </div>
+ <div class="jc"><div class="lab" style="margin-bottom:12px">Your route</div><div class="tl">
+ ${mid.map((s,k)=>{const end=k==0||k==mid.length-1;const nd=k>0&&s.day>mid[k-1].day;
+  return(nd?`<div class="tag" style="margin:-4px 0 10px 30px">— Midnight · date changes —</div>`:"")+
+  `<div class="st${end?" end":""}"><div class="dot"></div><div><div class="n">${s.n}</div><div class="tag">${k==0?"You board here":k==mid.length-1?"You get off here":"Bus passes through"}</div></div><div class="t">${f(s)}</div></div>`}).join("")}
+ </div></div>
+ <div class="disc">Prototype data. Times are illustrative scheduled times, not official schedules or live tracking.</div></div>
+ <footer><button class="cta" id="cb">Continue booking</button></footer>`;
+ $("eb").onclick=()=>{st.edit=true;go(1)};
+ $("ea").onclick=()=>{st.edit=true;go(2)};
+ $("cb").onclick=()=>{st.done=true;render()};
+}
+function renderDone(){
+ const B=S[st.b],A=S[st.a];
+ main.innerHTML=`<div class="scroll"><div class="ok"><div class="tick">✓</div><div class="big" style="font-size:22px">Stops confirmed</div>
+ <p class="cd" style="margin-top:8px;font-size:14px;line-height:1.5">${B.n} at ${f(B)}<br>to<br>${A.n} at ${f(A)}</p>
+ <p class="disc" style="margin-top:16px">Mock confirmation. No booking or payment was made.</p></div>
+ <button class="ghost" id="rs">Start over</button></div>`;
+ $("rs").onclick=()=>{Object.assign(st,{step:1,b:null,a:null,qb:"",qa:"",edit:false,done:false});render()};
+}
+function render(){chrome();st.done?renderDone():st.step==3?renderSummary():renderSelect()}
+render();
+</script></body></html>
